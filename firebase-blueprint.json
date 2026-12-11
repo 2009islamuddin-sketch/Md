@@ -1,0 +1,215 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Owner-isolated creator profile for a VibeReel user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner UID matching request.auth.uid."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Creator display name (1 to 50 chars)."
+        },
+        "handle": {
+          "type": "string",
+          "description": "Creator @handle (2 to 30 chars)."
+        },
+        "email": {
+          "type": "string",
+          "description": "Optional owner-only Google account email (up to 320 chars)."
+        },
+        "bio": {
+          "type": "string",
+          "description": "Optional creator bio (up to 160 chars)."
+        },
+        "avatarUrl": {
+          "type": "string",
+          "description": "Optional creator avatar URL (up to 500 chars)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "displayName", "handle", "createdAt", "updatedAt"]
+    },
+    "UserReel": {
+      "title": "UserReel",
+      "description": "Short-form vertical video reel authored by a user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner UID matching request.auth.uid."
+        },
+        "caption": {
+          "type": "string",
+          "description": "Reel caption (1 to 220 chars)."
+        },
+        "hashtags": {
+          "type": "string",
+          "description": "Space-separated hashtags (up to 120 chars)."
+        },
+        "videoUri": {
+          "type": "string",
+          "description": "Local file URI or HTTPS video URL (1 to 500 chars)."
+        },
+        "soundTitle": {
+          "type": "string",
+          "description": "Background audio track label (1 to 80 chars)."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["For You", "Dance", "Music", "Travel", "Tech", "Art", "Comedy"],
+          "description": "Reel category."
+        },
+        "likesCount": {
+          "type": "integer",
+          "description": "Non-negative like count."
+        },
+        "commentsCount": {
+          "type": "integer",
+          "description": "Non-negative comment count."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "caption", "videoUri", "soundTitle", "category", "likesCount", "commentsCount", "createdAt", "updatedAt"]
+    },
+    "ReelInteraction": {
+      "title": "ReelInteraction",
+      "description": "User's like and bookmark state for a specific reel.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner UID matching request.auth.uid."
+        },
+        "reelId": {
+          "type": "string",
+          "description": "Target reel identifier."
+        },
+        "liked": {
+          "type": "boolean",
+          "description": "Whether the user liked this reel."
+        },
+        "saved": {
+          "type": "boolean",
+          "description": "Whether the user bookmarked this reel."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "reelId", "liked", "saved", "createdAt", "updatedAt"]
+    },
+    "ReelComment": {
+      "title": "ReelComment",
+      "description": "Comment written by a user on a reel.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Author UID matching request.auth.uid."
+        },
+        "reelId": {
+          "type": "string",
+          "description": "Target reel identifier."
+        },
+        "authorName": {
+          "type": "string",
+          "description": "Author display name (1 to 50 chars)."
+        },
+        "authorHandle": {
+          "type": "string",
+          "description": "Author @handle (2 to 30 chars)."
+        },
+        "text": {
+          "type": "string",
+          "description": "Comment body (1 to 280 chars)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "reelId", "authorName", "authorHandle", "text", "createdAt"]
+    },
+    "FollowRecord": {
+      "title": "FollowRecord",
+      "description": "Creator follow relationship owned by the signed-in user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Follower UID matching request.auth.uid."
+        },
+        "creatorId": {
+          "type": "string",
+          "description": "Followed creator identifier."
+        },
+        "creatorHandle": {
+          "type": "string",
+          "description": "Followed creator @handle (2 to 30 chars)."
+        },
+        "creatorName": {
+          "type": "string",
+          "description": "Followed creator display name (1 to 50 chars)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "creatorId", "creatorHandle", "creatorName", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-isolated creator profile."
+    },
+    "/users/{userId}/reels/{reelId}": {
+      "schema": { "$ref": "#/entities/UserReel" },
+      "description": "Reels authored by the user."
+    },
+    "/users/{userId}/interactions/{reelId}": {
+      "schema": { "$ref": "#/entities/ReelInteraction" },
+      "description": "User's like and bookmark flags keyed by reelId."
+    },
+    "/users/{userId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/ReelComment" },
+      "description": "User's posted comments on reels."
+    },
+    "/users/{userId}/following/{creatorId}": {
+      "schema": { "$ref": "#/entities/FollowRecord" },
+      "description": "Creators followed by the user."
+    }
+  }
+}

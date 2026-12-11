@@ -1,0 +1,3396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0A0A0F" />
+  <title>VibeReel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #0A0A0F;
+      --surface-dark: #14141D;
+      --surface-elevated: #1E1E2B;
+      --surface-glass: rgba(18, 18, 26, 0.86);
+      --neon-crimson: #FF2D55;
+      --neon-cyan: #00F2EA;
+      --neon-violet: #8A5CFF;
+      --text-primary: #F8F9FA;
+      --text-secondary: #B0B3C2;
+      --text-muted: #7D8196;
+      --border-subtle: #2B2B3B;
+      --error-coral: #FF5C77;
+      --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+      --nav-height: 64px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      overflow: hidden;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* App Root Shell */
+    #app-root {
+      width: 100%;
+      height: 100dvh;
+      display: flex;
+      justify-content: center;
+      background: radial-gradient(circle at 20% 10%, rgba(255, 45, 85, 0.08), transparent 40%),
+                  radial-gradient(circle at 80% 90%, rgba(0, 242, 234, 0.08), transparent 40%),
+                  var(--bg-obsidian);
+    }
+
+    /* Auth Screen */
+    #auth-screen {
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      padding: 20px 20px 36px;
+    }
+
+    .auth-hero-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 320px;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 25% 30%, rgba(255, 45, 85, 0.28), transparent 55%),
+        radial-gradient(ellipse at 75% 25%, rgba(0, 242, 234, 0.25), transparent 55%),
+        linear-gradient(180deg, rgba(20, 20, 29, 0.4) 0%, var(--bg-obsidian) 100%);
+      z-index: 0;
+    }
+
+    .auth-container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin: auto 0;
+    }
+
+    .brand-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      padding-top: 8px;
+    }
+
+    .brand-badge {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      padding: 2px;
+      background: linear-gradient(135deg, var(--neon-crimson), var(--neon-cyan));
+      box-shadow: 0 10px 30px rgba(255, 45, 85, 0.25);
+    }
+
+    .brand-badge-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 18px;
+      background: var(--surface-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 800;
+      margin: 0;
+      letter-spacing: -0.5px;
+    }
+
+    .brand-tagline {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.45;
+      color: var(--text-secondary);
+    }
+
+    .glass-card {
+      background: rgba(20, 20, 29, 0.9);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .feature-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .feature-icon-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .feature-icon-cyan { background: rgba(0, 242, 234, 0.14); color: var(--neon-cyan); }
+    .feature-icon-crimson { background: rgba(255, 45, 85, 0.14); color: var(--neon-crimson); }
+
+    .feature-title {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 600;
+      margin: 0 0 2px;
+    }
+
+    .feature-desc {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    .banner {
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 12px;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    .banner-error {
+      background: rgba(255, 45, 85, 0.14);
+      color: #FF8FA3;
+      border: 1px solid rgba(255, 45, 85, 0.35);
+    }
+
+    .banner-info {
+      background: rgba(0, 242, 234, 0.14);
+      color: var(--neon-cyan);
+      border: 1px solid rgba(0, 242, 234, 0.35);
+    }
+
+    /* Form Controls */
+    .input-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .field-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .text-input, .select-input, .textarea-input {
+      width: 100%;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      color: var(--text-primary);
+      padding: 13px 14px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .text-input:focus, .select-input:focus, .textarea-input:focus {
+      border-color: var(--neon-cyan);
+    }
+
+    .select-input {
+      width: auto;
+      min-width: 128px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .custom-dial-input {
+      width: 94px;
+      flex-shrink: 0;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .btn-primary, .btn-cyan, .btn-outline {
+      width: 100%;
+      min-height: 50px;
+      border-radius: 14px;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 16px;
+      transition: transform 0.12s ease, opacity 0.2s ease;
+    }
+
+    .btn-primary:active, .btn-cyan:active, .btn-outline:active {
+      transform: scale(0.985);
+    }
+
+    .btn-primary {
+      background: var(--neon-crimson);
+      color: var(--text-primary);
+    }
+
+    .btn-cyan {
+      background: var(--neon-cyan);
+      color: var(--bg-obsidian);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+    }
+
+    .btn-link {
+      color: var(--neon-cyan);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 8px;
+      min-height: 36px;
+    }
+
+    .or-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+    }
+
+    .or-divider::before, .or-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border-subtle);
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2.5px solid currentColor;
+      border-top-color: transparent;
+      animation: spin 0.7s linear infinite;
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Main Authenticated App Layout */
+    #main-shell {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      position: relative;
+      max-width: 1200px;
+    }
+
+    .side-rail {
+      display: none;
+      width: 88px;
+      background: var(--surface-dark);
+      border-right: 1px solid var(--border-subtle);
+      flex-direction: column;
+      align-items: center;
+      padding-top: 24px;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .content-stage {
+      flex: 1;
+      height: 100%;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--bg-obsidian);
+    }
+
+    .page-view {
+      flex: 1;
+      width: 100%;
+      height: calc(100% - var(--nav-height));
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bottom-nav {
+      height: var(--nav-height);
+      background: rgba(13, 13, 20, 0.96);
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      flex-shrink: 0;
+      z-index: 30;
+    }
+
+    .nav-item {
+      min-width: 64px;
+      min-height: 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 500;
+      border-radius: 14px;
+      padding: 4px 12px;
+    }
+
+    .nav-item.active {
+      color: var(--text-primary);
+      background: rgba(255, 45, 85, 0.14);
+    }
+
+    .nav-item.active svg {
+      color: var(--neon-crimson);
+    }
+
+    .nav-item[data-tab="create"].active svg {
+      color: var(--neon-cyan);
+    }
+
+    @media (min-width: 768px) {
+      .side-rail {
+        display: flex;
+      }
+      .bottom-nav {
+        display: none;
+      }
+      .page-view {
+        height: 100%;
+      }
+      .feed-stage-wrapper {
+        max-width: 440px;
+        margin: 0 auto;
+        height: 100%;
+        border-left: 1px solid var(--border-subtle);
+        border-right: 1px solid var(--border-subtle);
+      }
+    }
+
+    /* Feed Page */
+    .feed-stage-wrapper {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      background: var(--bg-obsidian);
+    }
+
+    .top-feed-header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 12px 18px;
+      background: linear-gradient(180deg, rgba(10, 10, 15, 0.72) 0%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .top-feed-header > * {
+      pointer-events: auto;
+    }
+
+    .icon-btn-48 {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+    }
+
+    .feed-tab-pills {
+      display: flex;
+      gap: 4px;
+      padding: 4px 6px;
+      border-radius: 24px;
+      background: rgba(20, 20, 29, 0.55);
+      backdrop-filter: blur(8px);
+    }
+
+    .feed-tab-btn {
+      padding: 6px 14px;
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: var(--text-secondary);
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .feed-tab-btn.active {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .feed-tab-indicator {
+      height: 2.5px;
+      width: 0;
+      border-radius: 2px;
+      transition: width 0.2s ease;
+    }
+
+    .feed-tab-btn.active .feed-tab-indicator {
+      width: 22px;
+    }
+
+    .feed-tab-btn[data-feed="for_you"].active .feed-tab-indicator { background: var(--neon-crimson); }
+    .feed-tab-btn[data-feed="following"].active .feed-tab-indicator { background: var(--neon-cyan); }
+
+    .feed-pager {
+      width: 100%;
+      height: 100%;
+      overflow-y: scroll;
+      scroll-snap-type: y mandatory;
+      scrollbar-width: none;
+    }
+
+    .feed-pager::-webkit-scrollbar {
+      display: none;
+    }
+
+    .reel-slide {
+      width: 100%;
+      height: 100%;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      position: relative;
+      overflow: hidden;
+      background: var(--bg-obsidian);
+      user-select: none;
+    }
+
+    .reel-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .reel-bottom-scrim {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 250px;
+      background: linear-gradient(180deg, transparent 0%, rgba(10, 10, 15, 0.72) 45%, rgba(10, 10, 15, 0.94) 100%);
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .reel-progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.18);
+      z-index: 15;
+    }
+
+    .reel-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--neon-crimson);
+      transition: width 0.1s linear;
+    }
+
+    .reel-pause-badge {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: rgba(10, 10, 15, 0.58);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .heart-burst {
+      position: absolute;
+      width: 88px;
+      height: 88px;
+      transform: translate(-50%, -50%);
+      color: var(--neon-crimson);
+      z-index: 12;
+      pointer-events: none;
+      animation: heartPop 0.65s ease-out forwards;
+    }
+
+    @keyframes heartPop {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.4); }
+      35% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
+      100% { opacity: 0; transform: translate(-50%, -85%) scale(1.4); }
+    }
+
+    .reel-action-rail {
+      position: absolute;
+      right: 10px;
+      bottom: 22px;
+      z-index: 12;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .avatar-follow-wrap {
+      position: relative;
+      width: 50px;
+      height: 58px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .creator-avatar-ring {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1.5px solid var(--text-primary);
+      background: var(--surface-elevated);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: var(--neon-cyan);
+    }
+
+    .follow-badge-btn {
+      position: absolute;
+      bottom: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--neon-crimson);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    .follow-badge-btn.following {
+      background: var(--neon-cyan);
+      color: var(--bg-obsidian);
+    }
+
+    .rail-action-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 4px 6px;
+      color: var(--text-primary);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .rail-action-btn.liked svg { color: var(--neon-crimson); }
+    .rail-action-btn.saved svg { color: var(--neon-cyan); }
+
+    .vinyl-disc {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid #4A4A5E;
+      background: conic-gradient(#2B2B38, #101018, #3A3A4A, #101018, #2B2B38);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: spin 4.2s linear infinite;
+    }
+
+    .vinyl-disc.paused {
+      animation-play-state: paused;
+    }
+
+    .vinyl-core {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--neon-crimson);
+    }
+
+    .reel-metadata {
+      position: absolute;
+      left: 16px;
+      right: 78px;
+      bottom: 22px;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .reel-handle-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .reel-handle {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .you-pill {
+      background: rgba(0, 242, 234, 0.18);
+      color: var(--neon-cyan);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 8px;
+    }
+
+    .reel-caption {
+      font-size: 14px;
+      line-height: 1.38;
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .reel-caption.expanded {
+      -webkit-line-clamp: 5;
+    }
+
+    .reel-hashtags {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--neon-cyan);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .reel-sound-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(20, 20, 29, 0.52);
+      border-radius: 12px;
+      padding: 5px 10px;
+      max-width: 100%;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .reel-sound-pill span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Scrollable Secondary Pages (Discover, Create, Profile) */
+    .scroll-page {
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+      padding: 16px 16px 28px;
+    }
+
+    .page-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .page-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .page-title {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chip-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .chip-row::-webkit-scrollbar { display: none; }
+
+    .chip {
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: var(--surface-dark);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      min-height: 36px;
+    }
+
+    .chip.active {
+      background: var(--neon-crimson);
+      border-color: var(--neon-crimson);
+      color: var(--text-primary);
+    }
+
+    .chip.cyan.active {
+      background: var(--neon-cyan);
+      border-color: var(--neon-cyan);
+      color: var(--bg-obsidian);
+    }
+
+    .hashtag-chip {
+      padding: 6px 12px;
+      border-radius: 12px;
+      background: var(--surface-elevated);
+      color: var(--neon-cyan);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .discover-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+      gap: 12px;
+    }
+
+    .poster-card {
+      aspect-ratio: 9 / 14;
+      border-radius: 18px;
+      border: 1px solid var(--border-subtle);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 12px;
+      background: var(--surface-dark);
+    }
+
+    .poster-card-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(10, 10, 15, 0.15) 0%, rgba(10, 10, 15, 0.6) 55%, rgba(10, 10, 15, 0.94) 100%);
+    }
+
+    .poster-card-cat {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(20, 20, 29, 0.72);
+      color: var(--neon-cyan);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 10px;
+      z-index: 2;
+    }
+
+    .poster-card-play {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(10, 10, 15, 0.58);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+
+    .poster-card-body {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .poster-card-caption {
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .poster-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    /* Create Page */
+    .create-box {
+      background: var(--surface-dark);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 24px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .create-preview-wrap {
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto;
+      aspect-ratio: 9 / 12;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      position: relative;
+      background: #000;
+    }
+
+    .create-preview-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .camera-stage {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto;
+      aspect-ratio: 9 / 14;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #000;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .camera-stage video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .record-ring-btn {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      border: 4px solid var(--text-primary);
+      background: rgba(10, 10, 15, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .record-dot {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--neon-crimson);
+      transition: all 0.2s ease;
+    }
+
+    .record-ring-btn.recording .record-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+    }
+
+    /* Profile Page */
+    .profile-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      padding: 8px 0 6px;
+    }
+
+    .profile-avatar-lg {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--neon-crimson), var(--neon-cyan));
+    }
+
+    .profile-avatar-lg-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: var(--surface-elevated);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--neon-cyan);
+    }
+
+    .profile-stats {
+      display: flex;
+      justify-content: space-evenly;
+      width: 100%;
+      max-width: 340px;
+      padding: 6px 0;
+    }
+
+    .stat-val {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .stat-lbl {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .profile-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .profile-tab-btn {
+      flex: 1;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      border-bottom: 2px solid transparent;
+    }
+
+    .profile-tab-btn.active {
+      color: var(--text-primary);
+      border-bottom-color: var(--neon-crimson);
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      gap: 8px;
+    }
+
+    /* Modals & Bottom Sheets */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 60;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-backdrop.centered {
+      align-items: center;
+      padding: 20px;
+    }
+
+    .bottom-sheet {
+      width: 100%;
+      max-width: 540px;
+      max-height: 80dvh;
+      background: var(--surface-dark);
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      padding: 16px;
+      gap: 12px;
+    }
+
+    .dialog-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface-dark);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .comments-list {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-height: 150px;
+      padding: 4px 0;
+    }
+
+    .comment-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .comment-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--surface-elevated);
+      color: var(--neon-cyan);
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Toast */
+    #toast-pill {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      padding: 10px 18px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 500;
+      z-index: 90;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .empty-state {
+      padding: 44px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body>
+  <div id="app-root">
+    <!-- AUTH SCREEN -->
+    <section id="auth-screen">
+      <div class="auth-hero-bg"></div>
+      <div class="auth-container">
+        <div class="brand-header">
+          <div class="brand-badge">
+            <div class="brand-badge-inner">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="#FF2D55" aria-hidden="true">
+                <path d="M8 5.14v14l11-7-11-7z"/>
+              </svg>
+            </div>
+          </div>
+          <h1 class="brand-title">VibeReel</h1>
+          <p class="brand-tagline">Swipe, create, and share short vertical reels with the world.</p>
+        </div>
+
+        <div class="glass-card">
+          <div class="feature-row">
+            <div class="feature-icon-circle feature-icon-cyan">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6z"/></svg>
+            </div>
+            <div>
+              <p class="feature-title">Endless Vertical Feed</p>
+              <p class="feature-desc">Instant full-screen looping reels with smooth gestures.</p>
+            </div>
+          </div>
+          <div class="feature-row">
+            <div class="feature-icon-circle feature-icon-crimson">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            </div>
+            <div>
+              <p class="feature-title">Like, Comment &amp; Save</p>
+              <p class="feature-desc">Your likes, comments, and follows sync to your account.</p>
+            </div>
+          </div>
+          <div class="feature-row">
+            <div class="feature-icon-circle feature-icon-cyan">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg>
+            </div>
+            <div>
+              <p class="feature-title">Record or Upload Clips</p>
+              <p class="feature-desc">Capture with camera or pick any video from your device.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="auth-error-banner" class="banner banner-error hidden"></div>
+        <div id="auth-info-banner" class="banner banner-info hidden"></div>
+
+        <!-- Phone + SMS OTP Card -->
+        <div class="glass-card" id="phone-auth-card">
+          <div class="feature-row">
+            <div class="feature-icon-circle feature-icon-cyan">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg>
+            </div>
+            <div>
+              <p class="feature-title">Continue with Phone</p>
+              <p class="feature-desc">Sign in or create an account with SMS OTP</p>
+            </div>
+          </div>
+
+          <div id="phone-step-1" style="display:flex;flex-direction:column;gap:10px;">
+            <div class="input-row">
+              <select id="country-select" class="select-input" aria-label="Country code">
+                <option value="+880" selected>🇧🇩 +880</option>
+                <option value="+91">🇮🇳 +91</option>
+                <option value="+1">🇺🇸 +1</option>
+                <option value="+44">🇬🇧 +44</option>
+                <option value="+971">🇦🇪 +971</option>
+                <option value="+966">🇸🇦 +966</option>
+                <option value="+60">🇲🇾 +60</option>
+                <option value="+65">🇸🇬 +65</option>
+                <option value="custom">🌐 Custom</option>
+              </select>
+              <input id="custom-dial-input" class="text-input custom-dial-input hidden" type="tel" value="+880" maxlength="5" aria-label="Custom country code" />
+              <input id="phone-input" class="text-input" type="tel" inputmode="tel" placeholder="01712-345678" maxlength="18" aria-label="Phone number" />
+            </div>
+            <div id="e164-preview" style="font-size:12px;color:var(--neon-cyan);min-height:16px;"></div>
+            <button id="send-otp-btn" class="btn-cyan" type="button">Send SMS OTP</button>
+          </div>
+          <div id="recaptcha-container"></div>
+
+          <div id="phone-step-2" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <span id="otp-sent-label" style="font-size:12px;color:var(--text-secondary);"></span>
+              <button id="change-phone-btn" class="btn-link" type="button">Change</button>
+            </div>
+            <input id="otp-input" class="text-input" type="text" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit OTP code" aria-label="OTP code" />
+            <button id="verify-otp-btn" class="btn-primary" type="button">Verify &amp; Continue</button>
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <span id="resend-timer-label" style="font-size:12px;color:var(--text-secondary);">Resend OTP in 00:60</span>
+              <button id="resend-otp-btn" class="btn-link" type="button" disabled>Resend OTP</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="or-divider">OR</div>
+
+        <button id="google-signin-btn" class="btn-primary" type="button">Sign in with Google</button>
+        <p style="margin:0;text-align:center;font-size:11px;color:var(--text-muted);">Secured with Firebase Auth &amp; Cloud Firestore</p>
+      </div>
+    </section>
+
+    <!-- AUTHENTICATED APP SHELL -->
+    <div id="main-shell" class="hidden">
+      <aside class="side-rail" aria-label="Primary navigation">
+        <button class="nav-item active" data-tab="feed" type="button">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+          <span>Feed</span>
+        </button>
+        <button class="nav-item" data-tab="discover" type="button">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 10.9c-.61 0-1.1.49-1.1 1.1s.49 1.1 1.1 1.1c.61 0 1.1-.49 1.1-1.1s-.49-1.1-1.1-1.1zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm2.19 12.19L6 18l3.81-8.19L18 6l-3.81 8.19z"/></svg>
+          <span>Discover</span>
+        </button>
+        <button class="nav-item" data-tab="create" type="button">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
+          <span>Create</span>
+        </button>
+        <button class="nav-item" data-tab="profile" type="button">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+          <span>Profile</span>
+        </button>
+      </aside>
+
+      <main class="content-stage">
+        <!-- FEED TAB -->
+        <section id="tab-feed" class="page-view">
+          <div class="feed-stage-wrapper">
+            <div class="top-feed-header">
+              <button id="mute-toggle-btn" class="icon-btn-48" type="button" aria-label="Toggle audio mute">
+                <svg id="mute-icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+              </button>
+
+              <div class="feed-tab-pills">
+                <button class="feed-tab-btn" data-feed="following" type="button">
+                  <span>Following</span>
+                  <span class="feed-tab-indicator"></span>
+                </button>
+                <button class="feed-tab-btn active" data-feed="for_you" type="button">
+                  <span>For You</span>
+                  <span class="feed-tab-indicator"></span>
+                </button>
+              </div>
+
+              <button id="feed-search-btn" class="icon-btn-48" type="button" aria-label="Search reels">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+              </button>
+            </div>
+
+            <div id="feed-pager" class="feed-pager"></div>
+          </div>
+        </section>
+
+        <!-- DISCOVER TAB -->
+        <section id="tab-discover" class="page-view hidden">
+          <div class="scroll-page">
+            <div class="page-inner">
+              <div class="page-title-row">
+                <h2 class="page-title">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="#FF2D55"><path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67z"/></svg>
+                  Discover Reels
+                </h2>
+              </div>
+              <input id="discover-search-input" class="text-input" type="search" placeholder="Search creators, captions, #tags…" aria-label="Search reels" />
+              <div id="discover-categories" class="chip-row"></div>
+              <div id="discover-hashtags" class="chip-row"></div>
+              <div id="discover-grid" class="discover-grid"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CREATE TAB -->
+        <section id="tab-create" class="page-view hidden">
+          <div class="scroll-page">
+            <div class="page-inner" style="max-width:560px;">
+              <h2 class="page-title">Create Reel</h2>
+              <div id="create-error-banner" class="banner banner-error hidden"></div>
+
+              <div id="create-source-box" class="create-box">
+                <div class="feature-icon-circle feature-icon-crimson" style="width:64px;height:64px;">
+                  <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg>
+                </div>
+                <div style="font-family:var(--font-display);font-size:16px;font-weight:700;">Add a vertical video clip</div>
+                <div style="font-size:13px;color:var(--text-secondary);">Pick any video from your device or record live with your camera.</div>
+                <div class="input-row" style="width:100%;margin-top:6px;">
+                  <button id="pick-video-btn" class="btn-primary" type="button" style="flex:1;">Gallery</button>
+                  <button id="open-camera-btn" class="btn-outline" type="button" style="flex:1;">Record</button>
+                </div>
+                <input id="video-file-input" type="file" accept="video/*" class="hidden" />
+              </div>
+
+              <div id="camera-stage" class="camera-stage hidden">
+                <video id="camera-preview-video" autoplay muted playsinline></video>
+                <div style="position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;">
+                  <button id="close-camera-btn" class="icon-btn-48" style="background:rgba(10,10,15,0.6);" type="button" aria-label="Close camera">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                  </button>
+                  <span id="rec-timer-pill" class="hidden" style="background:var(--neon-crimson);padding:6px 12px;border-radius:16px;font-size:12px;font-weight:700;">REC 00:00</span>
+                  <button id="flip-camera-btn" class="icon-btn-48" style="background:rgba(10,10,15,0.6);" type="button" aria-label="Flip camera">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M9 3L7.17 5H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2h-3.17L15 3H9zm3 15c-2.76 0-5-2.24-5-5H5l2.5-2.5L10 13H8c0 2.21 1.79 4 4 4 .58 0 1.13-.13 1.62-.35l.74.74c-.71.37-1.5.61-2.36.61zm4.5-2.5L14 13h2c0-2.21-1.79-4-4-4-.58 0-1.13.13-1.62.35l-.74-.74C10.35 8.24 11.14 8 12 8c2.76 0 5 2.24 5 5h2l-2.5 2.5z"/></svg>
+                  </button>
+                </div>
+                <button id="record-toggle-btn" class="record-ring-btn" type="button" aria-label="Toggle recording">
+                  <span class="record-dot"></span>
+                </button>
+              </div>
+
+              <div id="create-preview-wrap" class="create-preview-wrap hidden">
+                <video id="create-preview-video" autoplay loop playsinline controls></video>
+                <button id="remove-clip-btn" class="icon-btn-48" style="position:absolute;top:8px;right:8px;background:rgba(10,10,15,0.65);" type="button" aria-label="Remove clip">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                </button>
+              </div>
+
+              <div>
+                <label class="field-label" for="create-caption-input">Caption (<span id="caption-count">0</span>/220)</label>
+                <textarea id="create-caption-input" class="textarea-input" rows="3" maxlength="220" placeholder="Describe what happens in your reel…"></textarea>
+              </div>
+              <div>
+                <label class="field-label" for="create-hashtags-input">Hashtags</label>
+                <input id="create-hashtags-input" class="text-input" type="text" maxlength="120" value="#vibereel #shortfilm" />
+              </div>
+              <div>
+                <label class="field-label" for="create-sound-input">Audio Track</label>
+                <input id="create-sound-input" class="text-input" type="text" maxlength="80" value="Original Audio" />
+              </div>
+              <div>
+                <span class="field-label">Category</span>
+                <div id="create-categories" class="chip-row" style="flex-wrap:wrap;"></div>
+              </div>
+              <button id="publish-reel-btn" class="btn-primary" type="button" disabled>Publish Reel</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- PROFILE TAB -->
+        <section id="tab-profile" class="page-view hidden">
+          <div class="scroll-page">
+            <div class="page-inner">
+              <div class="page-title-row">
+                <h2 id="profile-top-handle" class="page-title" style="font-size:20px;">@creator</h2>
+                <button id="signout-btn" class="icon-btn-48" type="button" aria-label="Sign out">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="#B0B3C2"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg>
+                </button>
+              </div>
+
+              <div class="profile-hero">
+                <div class="profile-avatar-lg">
+                  <div id="profile-avatar-inner" class="profile-avatar-lg-inner">V</div>
+                </div>
+                <div id="profile-display-name" style="font-family:var(--font-display);font-size:20px;font-weight:700;">VibeReel Creator</div>
+                <div id="profile-email" class="hidden" style="font-size:12px;font-weight:600;color:var(--neon-cyan);"></div>
+                <div id="profile-bio" style="font-size:14px;color:var(--text-secondary);max-width:360px;"></div>
+                <div class="profile-stats">
+                  <div><div id="stat-reels" class="stat-val">0</div><div class="stat-lbl">Reels</div></div>
+                  <div><div id="stat-following" class="stat-val">0</div><div class="stat-lbl">Following</div></div>
+                  <div><div id="stat-likes" class="stat-val">0</div><div class="stat-lbl">Likes</div></div>
+                </div>
+                <button id="edit-profile-btn" class="btn-outline" type="button" style="width:auto;min-height:42px;padding:0 18px;font-size:13px;">Edit profile</button>
+              </div>
+
+              <div class="profile-tabs">
+                <button class="profile-tab-btn active" data-ptab="my" type="button">My Reels</button>
+                <button class="profile-tab-btn" data-ptab="liked" type="button">Liked</button>
+                <button class="profile-tab-btn" data-ptab="saved" type="button">Saved</button>
+              </div>
+
+              <div id="profile-grid" class="profile-grid"></div>
+            </div>
+          </div>
+        </section>
+
+        <nav class="bottom-nav" aria-label="Bottom navigation">
+          <button class="nav-item active" data-tab="feed" type="button">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+            <span>Feed</span>
+          </button>
+          <button class="nav-item" data-tab="discover" type="button">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 10.9c-.61 0-1.1.49-1.1 1.1s.49 1.1 1.1 1.1c.61 0 1.1-.49 1.1-1.1s-.49-1.1-1.1-1.1zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm2.19 12.19L6 18l3.81-8.19L18 6l-3.81 8.19z"/></svg>
+            <span>Discover</span>
+          </button>
+          <button class="nav-item" data-tab="create" type="button">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
+            <span>Create</span>
+          </button>
+          <button class="nav-item" data-tab="profile" type="button">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+            <span>Profile</span>
+          </button>
+        </nav>
+      </main>
+    </div>
+
+    <!-- COMMENTS BOTTOM SHEET -->
+    <div id="comments-modal" class="modal-backdrop hidden">
+      <div class="bottom-sheet" role="dialog" aria-label="Comments">
+        <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border-subtle);padding-bottom:10px;">
+          <strong id="comments-sheet-title" style="font-family:var(--font-display);font-size:16px;">0 comments</strong>
+          <button id="close-comments-btn" class="icon-btn-48" type="button" aria-label="Close comments">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="#B0B3C2"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+          </button>
+        </div>
+        <div id="comments-list" class="comments-list"></div>
+        <div class="input-row" style="border-top:1px solid var(--border-subtle);padding-top:12px;">
+          <input id="comment-input" class="text-input" type="text" maxlength="280" placeholder="Add a comment…" style="border-radius:24px;" />
+          <button id="send-comment-btn" class="icon-btn-48" type="button" style="background:var(--neon-crimson);flex-shrink:0;" aria-label="Send comment" disabled>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- EDIT PROFILE MODAL -->
+    <div id="edit-profile-modal" class="modal-backdrop centered hidden">
+      <div class="dialog-card" role="dialog" aria-label="Edit Profile">
+        <h3 style="margin:0;font-family:var(--font-display);font-size:18px;">Edit Profile</h3>
+        <div>
+          <label class="field-label" for="edit-name-input">Display Name</label>
+          <input id="edit-name-input" class="text-input" type="text" maxlength="50" />
+        </div>
+        <div>
+          <label class="field-label" for="edit-handle-input">@handle</label>
+          <input id="edit-handle-input" class="text-input" type="text" maxlength="30" />
+        </div>
+        <div>
+          <label class="field-label" for="edit-bio-input">Bio</label>
+          <textarea id="edit-bio-input" class="textarea-input" rows="3" maxlength="160"></textarea>
+        </div>
+        <div class="input-row">
+          <button id="cancel-edit-profile-btn" class="btn-outline" type="button">Cancel</button>
+          <button id="save-edit-profile-btn" class="btn-primary" type="button">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast-pill" class="hidden"></div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signInWithRedirect,
+      getRedirectResult,
+      browserPopupRedirectResolver,
+      RecaptchaVerifier,
+      signInWithPhoneNumber,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      collection,
+      query,
+      orderBy,
+      getDoc,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+    // Firebase configuration synced with VibeReel project (gen-lang-client-0851260569)
+    const firebaseConfig = {
+      apiKey: "AIzaSyAInMTzl79fUiRo0OXJjCnLv0YrELkDsQ4",
+      authDomain: "gen-lang-client-0851260569.firebaseapp.com",
+      projectId: "gen-lang-client-0851260569",
+      storageBucket: "gen-lang-client-0851260569.firebasestorage.app",
+      messagingSenderId: "878066436066",
+      appId: "1:878066436066:web:vibereelweb"
+    };
+    const FIRESTORE_DATABASE_ID = "ai-studio-android-vibereel-bbad5fc0-277c-42a3-b158-c6a6a99374c5";
+
+    let app = null;
+    let auth = null;
+    let db = null;
+    let firebaseInitError = null;
+    try {
+      app = initializeApp(firebaseConfig);
+      auth = getAuth(app);
+      db = getFirestore(app, FIRESTORE_DATABASE_ID);
+    } catch (initErr) {
+      firebaseInitError = initErr;
+      console.error("[VibeReel AuthErrorDetector] Firebase initialization failed:", initErr);
+    }
+
+    // Pure helpers (shared validation & error mapping)
+    const PhoneValidator = {
+      dialRegex: /^\+[1-9]\d{0,3}$/,
+      e164Regex: /^\+[1-9]\d{6,14}$/,
+      bdRegex: /^\+8801[3-9]\d{8}$/,
+      normalizeToE164(dialCode, rawLocal) {
+        let cleanDial = String(dialCode || "").trim().replace(/[\s\-()]/g, "");
+        if (!cleanDial.startsWith("+")) cleanDial = "+" + cleanDial;
+        if (!this.dialRegex.test(cleanDial)) {
+          return { ok: false, error: "Please enter a valid country code (e.g., +880)." };
+        }
+        const stripped = String(rawLocal || "").trim().replace(/[\s\-().]/g, "");
+        if (!stripped) {
+          return { ok: false, error: "Please enter your phone number." };
+        }
+        const digitsOnly = stripped.replace(/^\+/, "");
+        if (!/^\d+$/.test(digitsOnly)) {
+          return { ok: false, error: "Phone number can only contain digits." };
+        }
+        const dialDigits = cleanDial.slice(1);
+        let subscriber = digitsOnly;
+        if (stripped.startsWith("+") && digitsOnly.startsWith(dialDigits)) {
+          subscriber = digitsOnly.slice(dialDigits.length);
+        } else if (digitsOnly.startsWith(dialDigits) && digitsOnly.length > dialDigits.length + 6) {
+          subscriber = digitsOnly.slice(dialDigits.length);
+        }
+        if (cleanDial === "+880") {
+          if (subscriber.startsWith("0")) subscriber = subscriber.slice(1);
+          const full = cleanDial + subscriber;
+          if (!this.bdRegex.test(full)) {
+            return { ok: false, error: "Enter a valid Bangladesh mobile number (e.g., 01712345678 or 1712345678)." };
+          }
+          return { ok: true, value: full };
+        }
+        if (cleanDial !== "+1" && subscriber.startsWith("0")) {
+          subscriber = subscriber.slice(1);
+        }
+        const full = cleanDial + subscriber;
+        if (!this.e164Regex.test(full)) {
+          return { ok: false, error: "Enter a valid phone number with country code (7–15 digits)." };
+        }
+        return { ok: true, value: full };
+      },
+      isValidOtp(code) {
+        return /^\d{6}$/.test(String(code || "").trim());
+      }
+    };
+
+    const AuthErrorDetector = {
+      buildDiagnostic(flow, err) {
+        const code = (err && err.code) ? String(err.code) : "";
+        const rawMessage = (err && err.message) ? String(err.message) : String(err || "Unknown auth error");
+        const host = (typeof window !== "undefined" && window.location && window.location.hostname)
+          ? window.location.hostname
+          : "this domain";
+        const origin = (typeof window !== "undefined" && window.location && window.location.origin)
+          ? window.location.origin
+          : "";
+        const protocol = (typeof window !== "undefined" && window.location && window.location.protocol)
+          ? window.location.protocol
+          : "";
+        let isEmbedded = false;
+        try {
+          isEmbedded = typeof window !== "undefined" && window.self !== window.top;
+        } catch {
+          isEmbedded = true;
+        }
+        return {
+          flow,
+          code: code || "auth/unknown-error",
+          rawMessage,
+          host,
+          origin,
+          protocol,
+          isEmbedded,
+          projectId: firebaseConfig.projectId,
+          authDomain: firebaseConfig.authDomain,
+          appId: firebaseConfig.appId
+        };
+      },
+
+      mapAuthError(err, flow = "auth") {
+        const diag = this.buildDiagnostic(flow, err);
+        const code = (err && err.code) ? String(err.code) : "";
+        const hostLabel = diag.host || "this domain";
+        let message;
+        let cause;
+
+        switch (code) {
+          case "auth/invalid-verification-code":
+            message = "Incorrect OTP code. Please check the 6-digit SMS code and try again.";
+            cause = "Submitted 6-digit code does not match the SMS OTP.";
+            break;
+          case "auth/code-expired":
+          case "auth/session-expired":
+            message = "This OTP has expired. Tap Resend OTP to receive a new code.";
+            cause = "Verification session expired before confirmation.";
+            break;
+          case "auth/invalid-phone-number":
+          case "auth/missing-phone-number":
+            message = "Invalid phone number format. Please verify your country code (e.g., +880) and number.";
+            cause = "Phone number failed E.164 validation.";
+            break;
+          case "auth/missing-verification-code":
+            message = "Please enter the 6-digit OTP code.";
+            cause = "OTP input was empty.";
+            break;
+          case "auth/too-many-requests":
+          case "auth/quota-exceeded":
+            message = "Too many SMS verification attempts or quota exceeded. Please try again later.";
+            cause = "Firebase Identity Toolkit rate limit or SMS quota exceeded.";
+            break;
+          case "auth/network-request-failed":
+            message = "Network error. Please check your internet connection and try again.";
+            cause = "Unable to reach Firebase Auth servers.";
+            break;
+          case "auth/user-disabled":
+            message = "This account has been disabled.";
+            cause = "User account is disabled in Firebase Console.";
+            break;
+          case "auth/operation-not-allowed":
+            message = flow.includes("google")
+              ? "Google Sign-In is not enabled in Firebase Console. Enable Google under Authentication → Sign-in method."
+              : "Phone Sign-In is not enabled in Firebase Console yet. Enable Phone under Authentication → Sign-in method.";
+            cause = "Authentication provider is disabled on Firebase project.";
+            break;
+          case "auth/unauthorized-domain":
+            message = `Domain "${hostLabel}" is not authorized in Firebase Console. Add it under Authentication → Settings → Authorized domains.`;
+            cause = `Origin "${diag.origin || hostLabel}" is missing from Authorized domains.`;
+            break;
+          case "auth/internal-error":
+            message = `Firebase Auth internal error on "${hostLabel}". Verify in Firebase Console: (1) Phone/Google provider is enabled, (2) "${hostLabel}" is in Authorized domains, and (3) a registered Web appId is set in firebaseConfig.`;
+            cause = "Identity Toolkit or reCAPTCHA verification rejected the request (disabled provider, unauthorized domain, or invalid Web appId).";
+            break;
+          case "auth/captcha-check-failed":
+          case "auth/invalid-app-credential":
+          case "auth/missing-app-credential":
+          case "auth/app-not-authorized":
+            message = `reCAPTCHA / App verification failed for "${hostLabel}". Check Authorized domains and registered Web appId in Firebase Console.`;
+            cause = "reCAPTCHA token validation failed on Firebase Auth.";
+            break;
+          case "auth/invalid-api-key":
+            message = "Invalid Firebase Web API key configuration.";
+            cause = "firebaseConfig.apiKey does not match an active Firebase Web API key.";
+            break;
+          case "auth/popup-blocked":
+            message = diag.isEmbedded
+              ? "Google Sign-In popup was blocked inside this embedded preview. Open the URL in a full browser tab or allow popups for this site."
+              : "Google Sign-In popup was blocked by the browser. Allow popups for this site and tap Sign in with Google again.";
+            cause = "Browser or iframe sandbox blocked window.open() for Google OAuth.";
+            break;
+          case "auth/cancelled-popup-request":
+          case "auth/popup-closed-by-user":
+            message = "Google Sign-In window was closed before completing.";
+            cause = "User closed the Google account selection popup or a second request cancelled it.";
+            break;
+          case "auth/operation-not-supported-in-this-environment":
+            message = "Google Sign-In popup is unsupported in this browser context. Open over https:// or http://localhost in a standard tab.";
+            cause = "Current browser storage/environment does not support Firebase Auth popups.";
+            break;
+          case "auth/account-exists-with-different-credential":
+            message = "An account already exists with this email using a different sign-in method.";
+            cause = "Email already registered under another Auth provider.";
+            break;
+          case "auth/timeout":
+            message = "Authentication request timed out. Please check your network connection and popup/reCAPTCHA settings, then try again.";
+            cause = "Auth operation did not complete before timeout guard.";
+            break;
+          case "auth/unsupported-protocol":
+            message = "Firebase Auth cannot run from file:// URLs. Serve index.html over http://localhost or https://.";
+            cause = "Page opened via file:// instead of HTTP/HTTPS origin.";
+            break;
+          case "auth/init-failed":
+            message = "Firebase could not initialize. Check your internet connection and firebaseConfig settings.";
+            cause = diag.rawMessage;
+            break;
+          default:
+            message = (err && err.message) ? err.message : "Authentication failed. Please try again.";
+            cause = diag.rawMessage;
+            break;
+        }
+
+        const badge = code ? ` [${code}]` : "";
+        return {
+          code: code || "auth/unknown-error",
+          cause,
+          formatted: message.includes(`[${code}]`) ? message : `${message}${badge}`
+        };
+      },
+
+      report(flow, err) {
+        const diag = this.buildDiagnostic(flow, err);
+        const mapped = this.mapAuthError(err, flow);
+        console.error("[VibeReel AuthErrorDetector]", { ...diag, cause: mapped.cause, formatted: mapped.formatted });
+        return mapped.formatted;
+      }
+    };
+
+    function mapAuthError(err, flow = "auth") {
+      return AuthErrorDetector.mapAuthError(err, flow).formatted;
+    }
+
+    function withAuthTimeout(promise, ms, timeoutCode = "auth/timeout", timeoutMessage = "Authentication timed out.") {
+      let timerId;
+      const timeoutPromise = new Promise((_, reject) => {
+        timerId = setTimeout(() => {
+          const timeoutErr = new Error(timeoutMessage);
+          timeoutErr.code = timeoutCode;
+          reject(timeoutErr);
+        }, ms);
+      });
+      return Promise.race([promise, timeoutPromise]).finally(() => clearTimeout(timerId));
+    }
+
+    function formatCompact(n) {
+      if (n >= 1000000) return (n / 1000000).toFixed(1).replace(/\.0$/, "") + "M";
+      if (n >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, "") + "K";
+      return String(n);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // IndexedDB local video blob cache for persistent user-recorded/picked reels
+    const VideoBlobStore = {
+      dbPromise: null,
+      open() {
+        if (this.dbPromise) return this.dbPromise;
+        this.dbPromise = new Promise((resolve, reject) => {
+          const req = indexedDB.open("vibereel_media", 1);
+          req.onupgradeneeded = () => {
+            if (!req.result.objectStoreNames.contains("clips")) {
+              req.result.createObjectStore("clips");
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+        return this.dbPromise;
+      },
+      async save(key, blob) {
+        const idb = await this.open();
+        return new Promise((resolve, reject) => {
+          const tx = idb.transaction("clips", "readwrite");
+          tx.objectStore("clips").put(blob, key);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      },
+      async loadUrl(key) {
+        try {
+          const idb = await this.open();
+          return await new Promise((resolve) => {
+            const tx = idb.transaction("clips", "readonly");
+            const req = tx.objectStore("clips").get(key);
+            req.onsuccess = () => resolve(req.result ? URL.createObjectURL(req.result) : "");
+            req.onerror = () => resolve("");
+          });
+        } catch {
+          return "";
+        }
+      }
+    };
+
+    const CATEGORIES = ["For You", "Dance", "Music", "Travel", "Tech", "Art", "Comedy"];
+    const TRENDING_TAGS = ["#neonvibes", "#dancechallenge", "#travelreels", "#studiolife", "#arttok", "#filmmaking", "#comedy"];
+    const CURATED_REELS = [
+      {
+        id: "curated_blazes",
+        creatorId: "creator_aria",
+        creatorName: "Aria Chen",
+        creatorHandle: "@aria_beats",
+        avatarGradient: "linear-gradient(135deg, #00F2EA, #FF2D55)",
+        caption: "Midnight studio session lighting up the whole stage with warm ember synths",
+        hashtags: "#musicproducer #neonvibes #studiolife",
+        videoUri: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+        soundTitle: "Original Sound - Aria Chen (Neon Pulse Mix)",
+        category: "Music",
+        baseLikes: 48200,
+        baseComments: 1240,
+        sharesCount: 3420,
+        backdrop: "linear-gradient(180deg, #3E0F24, #0A0A0F)",
+        seededComments: [
+          { id: "sc_1", authorName: "Kaito Sato", authorHandle: "@kaito_lens", text: "That lighting transition at 0:06 is unreal!", timeLabel: "2h ago", isOwn: false },
+          { id: "sc_2", authorName: "Zara Noor", authorHandle: "@zara_creates", text: "Need this synth patch ASAP", timeLabel: "5h ago", isOwn: false }
+        ]
+      },
+      {
+        id: "curated_escapes",
+        creatorId: "creator_kaito",
+        creatorName: "Kaito Sato",
+        creatorHandle: "@kaito_lens",
+        avatarGradient: "linear-gradient(135deg, #FF2D55, #8A5CFF)",
+        caption: "Chasing golden hour cliffs along the coast before the fog rolls in",
+        hashtags: "#travelreels #cinematography #goldenhour",
+        videoUri: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
+        soundTitle: "Horizon Drift - LoFi Cinema",
+        category: "Travel",
+        baseLikes: 91500,
+        baseComments: 2190,
+        sharesCount: 6810,
+        backdrop: "linear-gradient(180deg, #0A2E38, #0A0A0F)",
+        seededComments: [
+          { id: "sc_3", authorName: "Aria Chen", authorHandle: "@aria_beats", text: "Color grading on point as always!", timeLabel: "1h ago", isOwn: false },
+          { id: "sc_4", authorName: "Rohan Das", authorHandle: "@rohan_frames", text: "Which lens did you shoot this on?", timeLabel: "4h ago", isOwn: false }
+        ]
+      },
+      {
+        id: "curated_joy",
+        creatorId: "creator_zara",
+        creatorName: "Zara Noor",
+        creatorHandle: "@zara_creates",
+        avatarGradient: "linear-gradient(135deg, #8A5CFF, #00F2EA)",
+        caption: "Testing vibrant motion splashes and color pops in the studio today",
+        hashtags: "#arttok #colorpop #creativeprocess",
+        videoUri: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4",
+        soundTitle: "Electric Joy - Summer Synth",
+        category: "Art",
+        baseLikes: 33700,
+        baseComments: 845,
+        sharesCount: 1920,
+        backdrop: "linear-gradient(180deg, #2B124C, #0A0A0F)",
+        seededComments: [
+          { id: "sc_5", authorName: "Nadia Islam", authorHandle: "@nadia_sketch", text: "The energy in this clip made my day", timeLabel: "3h ago", isOwn: false }
+        ]
+      },
+      {
+        id: "curated_meltdowns",
+        creatorId: "creator_aria",
+        creatorName: "Aria Chen",
+        creatorHandle: "@aria_beats",
+        avatarGradient: "linear-gradient(135deg, #00F2EA, #FF2D55)",
+        caption: "When your render finishes at 2 AM and the beat drop actually hits right",
+        hashtags: "#comedy #creatorlife #beatdrop",
+        videoUri: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4",
+        soundTitle: "Late Night Bass - Aria Beats",
+        category: "Comedy",
+        baseLikes: 64300,
+        baseComments: 1580,
+        sharesCount: 4210,
+        backdrop: "linear-gradient(180deg, #3A1A0E, #0A0A0F)",
+        seededComments: [
+          { id: "sc_6", authorName: "Kaito Sato", authorHandle: "@kaito_lens", text: "Every editor feels this in their soul", timeLabel: "45m ago", isOwn: false }
+        ]
+      },
+      {
+        id: "curated_fun",
+        creatorId: "creator_zara",
+        creatorName: "Zara Noor",
+        creatorHandle: "@zara_creates",
+        avatarGradient: "linear-gradient(135deg, #8A5CFF, #00F2EA)",
+        caption: "Weekend choreography warmup with the crew — swipe for smooth transitions",
+        hashtags: "#dancechallenge #choreo #weekendvibes",
+        videoUri: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4",
+        soundTitle: "Groove Velocity - Club Edit",
+        category: "Dance",
+        baseLikes: 118400,
+        baseComments: 3420,
+        sharesCount: 9100,
+        backdrop: "linear-gradient(180deg, #0E293D, #0A0A0F)",
+        seededComments: [
+          { id: "sc_7", authorName: "Tariq Hasan", authorHandle: "@tariq_moves", text: "Teaching this routine tonight!", timeLabel: "2h ago", isOwn: false }
+        ]
+      },
+      {
+        id: "curated_bullrun",
+        creatorId: "creator_kaito",
+        creatorName: "Kaito Sato",
+        creatorHandle: "@kaito_lens",
+        avatarGradient: "linear-gradient(135deg, #FF2D55, #8A5CFF)",
+        caption: "High-speed tracking shot breakdown: gimbal settings & shutter speed guide",
+        hashtags: "#tech #filmmaking #gimbaltricks",
+        videoUri: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4",
+        soundTitle: "Turbo Drive - Synthwave",
+        category: "Tech",
+        baseLikes: 27900,
+        baseComments: 690,
+        sharesCount: 1540,
+        backdrop: "linear-gradient(180deg, #1F2A38, #0A0A0F)",
+        seededComments: [
+          { id: "sc_8", authorName: "Zara Noor", authorHandle: "@zara_creates", text: "Saved this for my next shoot!", timeLabel: "6h ago", isOwn: false }
+        ]
+      }
+    ];
+
+    // Global App State
+    const state = {
+      user: null,
+      profile: null,
+      userReels: [],
+      interactions: {},
+      comments: [],
+      followingIds: new Set(),
+      allReels: [],
+      activeNavTab: "feed",
+      feedTab: "for_you",
+      isMuted: false,
+      discoverQuery: "",
+      discoverCategory: "For You",
+      profileTab: "my",
+      activeCommentReelId: null,
+      createCategory: "For You",
+      pendingClipBlob: null,
+      pendingClipUrl: "",
+      cameraStream: null,
+      mediaRecorder: null,
+      recordedChunks: [],
+      cameraFacing: "user",
+      recTimerHandle: null,
+      unsubs: [],
+      resolvedBlobUrls: new Map(),
+      currentVisibleReelId: null
+    };
+
+    // Auth Elements & Phone OTP State
+    let recaptchaVerifier = null;
+    let confirmationResult = null;
+    let activePhoneE164 = "";
+    let resendSeconds = 0;
+    let resendInterval = null;
+
+    const el = (id) => document.getElementById(id);
+
+    function showToast(msg) {
+      const pill = el("toast-pill");
+      pill.textContent = msg;
+      pill.classList.remove("hidden");
+      clearTimeout(pill._t);
+      pill._t = setTimeout(() => pill.classList.add("hidden"), 2800);
+    }
+
+    function setAuthError(msg) {
+      const errBanner = el("auth-error-banner");
+      const infoBanner = el("auth-info-banner");
+      infoBanner.classList.add("hidden");
+      if (msg) {
+        errBanner.textContent = msg;
+        errBanner.classList.remove("hidden");
+      } else {
+        errBanner.classList.add("hidden");
+      }
+    }
+
+    function setAuthInfo(msg) {
+      const errBanner = el("auth-error-banner");
+      const infoBanner = el("auth-info-banner");
+      errBanner.classList.add("hidden");
+      if (msg) {
+        infoBanner.textContent = msg;
+        infoBanner.classList.remove("hidden");
+      } else {
+        infoBanner.classList.add("hidden");
+      }
+    }
+
+    function getActiveDialCode() {
+      const sel = el("country-select").value;
+      return sel === "custom" ? el("custom-dial-input").value : sel;
+    }
+
+    function updateE164Preview() {
+      const raw = el("phone-input").value;
+      const preview = el("e164-preview");
+      if (!raw.trim()) {
+        preview.textContent = "";
+        return;
+      }
+      const res = PhoneValidator.normalizeToE164(getActiveDialCode(), raw);
+      preview.textContent = res.ok ? `SMS OTP will be sent to ${res.value}` : "";
+    }
+
+    el("country-select").addEventListener("change", (e) => {
+      const isCustom = e.target.value === "custom";
+      el("custom-dial-input").classList.toggle("hidden", !isCustom);
+      if (!isCustom) {
+        const placeholders = { "+880": "01712-345678", "+91": "9876543210", "+1": "4155552671", "+44": "7911123456" };
+        el("phone-input").placeholder = placeholders[e.target.value] || "Phone number";
+      }
+      setAuthError("");
+      updateE164Preview();
+    });
+
+    el("custom-dial-input").addEventListener("input", (e) => {
+      const cleaned = e.target.value.replace(/[^\d+]/g, "").slice(0, 5);
+      e.target.value = cleaned.startsWith("+") ? cleaned : "+" + cleaned;
+      updateE164Preview();
+    });
+
+    el("phone-input").addEventListener("input", () => {
+      setAuthError("");
+      updateE164Preview();
+    });
+
+    function startResendCountdown() {
+      clearInterval(resendInterval);
+      resendSeconds = 60;
+      const timerLbl = el("resend-timer-label");
+      const resendBtn = el("resend-otp-btn");
+      resendBtn.disabled = true;
+      timerLbl.textContent = "Resend OTP in 00:60";
+      resendInterval = setInterval(() => {
+        resendSeconds -= 1;
+        if (resendSeconds <= 0) {
+          clearInterval(resendInterval);
+          timerLbl.textContent = "Didn't receive the SMS?";
+          resendBtn.disabled = false;
+        } else {
+          timerLbl.textContent = `Resend OTP in 00:${String(resendSeconds).padStart(2, "0")}`;
+        }
+      }, 1000);
+    }
+
+    function resetRecaptcha() {
+      if (recaptchaVerifier) {
+        try { recaptchaVerifier.clear(); } catch {}
+        recaptchaVerifier = null;
+      }
+      const container = el("recaptcha-container");
+      if (container) container.innerHTML = "";
+    }
+
+    function ensureRecaptcha() {
+      if (!recaptchaVerifier) {
+        recaptchaVerifier = new RecaptchaVerifier(auth, "recaptcha-container", {
+          size: "invisible",
+          callback: () => {},
+          "expired-callback": () => {
+            resetRecaptcha();
+            setAuthError("reCAPTCHA verification expired. Please tap Send SMS OTP again. [auth/captcha-expired]");
+          },
+          "error-callback": (recapErr) => {
+            resetRecaptcha();
+            const errObj = recapErr instanceof Error ? recapErr : new Error("reCAPTCHA failed to load.");
+            if (!errObj.code) errObj.code = "auth/captcha-check-failed";
+            setAuthError(AuthErrorDetector.report("phone_recaptcha_widget", errObj));
+          }
+        });
+      }
+      return recaptchaVerifier;
+    }
+
+    async function sendOtpToPhone(e164Phone, btn) {
+      setAuthError("");
+      if (!auth) {
+        const initErr = firebaseInitError || new Error("Firebase Auth not initialized.");
+        initErr.code = initErr.code || "auth/init-failed";
+        setAuthError(AuthErrorDetector.report("phone_send_otp", initErr));
+        return;
+      }
+      if (window.location.protocol === "file:") {
+        const protoErr = new Error("Unsupported protocol: file://");
+        protoErr.code = "auth/unsupported-protocol";
+        setAuthError(AuthErrorDetector.report("phone_send_otp", protoErr));
+        return;
+      }
+      btn.disabled = true;
+      const originalText = btn.textContent;
+      btn.innerHTML = '<span class="spinner"></span> Sending OTP…';
+      try {
+        const verifier = ensureRecaptcha();
+        await withAuthTimeout(
+          verifier.render(),
+          15000,
+          "auth/timeout",
+          "reCAPTCHA verification widget timed out. Check internet access and Authorized domains."
+        );
+        confirmationResult = await withAuthTimeout(
+          signInWithPhoneNumber(auth, e164Phone, verifier),
+          30000,
+          "auth/timeout",
+          "Timed out waiting for Firebase SMS OTP response."
+        );
+        activePhoneE164 = e164Phone;
+        el("phone-step-1").classList.add("hidden");
+        el("phone-step-2").classList.remove("hidden");
+        el("otp-sent-label").textContent = `Code sent to ${e164Phone}`;
+        el("otp-input").value = "";
+        setAuthInfo(`SMS OTP sent to ${e164Phone}`);
+        startResendCountdown();
+      } catch (err) {
+        resetRecaptcha();
+        setAuthError(AuthErrorDetector.report("phone_send_otp", err));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = originalText;
+      }
+    }
+
+    el("send-otp-btn").addEventListener("click", () => {
+      const check = PhoneValidator.normalizeToE164(getActiveDialCode(), el("phone-input").value);
+      if (!check.ok) {
+        setAuthError(check.error);
+        return;
+      }
+      sendOtpToPhone(check.value, el("send-otp-btn"));
+    });
+
+    el("phone-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        el("send-otp-btn").click();
+      }
+    });
+
+    el("resend-otp-btn").addEventListener("click", () => {
+      if (activePhoneE164 && resendSeconds <= 0) {
+        resetRecaptcha();
+        sendOtpToPhone(activePhoneE164, el("resend-otp-btn"));
+      }
+    });
+
+    el("change-phone-btn").addEventListener("click", () => {
+      clearInterval(resendInterval);
+      confirmationResult = null;
+      resetRecaptcha();
+      el("phone-step-2").classList.add("hidden");
+      el("phone-step-1").classList.remove("hidden");
+      setAuthError("");
+      setAuthInfo("");
+    });
+
+    el("verify-otp-btn").addEventListener("click", async () => {
+      if (!auth) {
+        const initErr = firebaseInitError || new Error("Firebase Auth not initialized.");
+        initErr.code = initErr.code || "auth/init-failed";
+        setAuthError(AuthErrorDetector.report("phone_verify_otp", initErr));
+        return;
+      }
+      const code = el("otp-input").value.trim();
+      if (!PhoneValidator.isValidOtp(code)) {
+        setAuthError("Please enter the 6-digit OTP code sent via SMS.");
+        return;
+      }
+      if (!confirmationResult) {
+        setAuthError("Verification session expired. Please request a new OTP.");
+        return;
+      }
+      const btn = el("verify-otp-btn");
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> Verifying OTP…';
+      setAuthError("");
+      try {
+        await withAuthTimeout(
+          confirmationResult.confirm(code),
+          20000,
+          "auth/timeout",
+          "OTP verification timed out. Please check your connection and try again."
+        );
+        confirmationResult = null;
+        clearInterval(resendInterval);
+      } catch (err) {
+        setAuthError(AuthErrorDetector.report("phone_verify_otp", err));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Verify & Continue";
+      }
+    });
+
+    el("otp-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        el("verify-otp-btn").click();
+      }
+    });
+
+    // Surface any Google Redirect sign-in completion or error
+    if (auth) {
+      (async () => {
+        try {
+          await getRedirectResult(auth);
+        } catch (err) {
+          setAuthError(AuthErrorDetector.report("google_redirect_result", err));
+        }
+      })();
+    } else if (firebaseInitError) {
+      const initErr = firebaseInitError;
+      initErr.code = initErr.code || "auth/init-failed";
+      setAuthError(AuthErrorDetector.report("firebase_init", initErr));
+    }
+
+    el("google-signin-btn").addEventListener("click", async () => {
+      const btn = el("google-signin-btn");
+      setAuthError("");
+      if (!auth) {
+        const initErr = firebaseInitError || new Error("Firebase Auth not initialized.");
+        initErr.code = initErr.code || "auth/init-failed";
+        setAuthError(AuthErrorDetector.report("google_signin", initErr));
+        return;
+      }
+      if (window.location.protocol === "file:") {
+        const protoErr = new Error("Unsupported protocol: file://");
+        protoErr.code = "auth/unsupported-protocol";
+        setAuthError(AuthErrorDetector.report("google_signin", protoErr));
+        return;
+      }
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> Signing in…';
+      const provider = new GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: "select_account" });
+      let isEmbedded = false;
+      try { isEmbedded = window.self !== window.top; } catch { isEmbedded = true; }
+      try {
+        await withAuthTimeout(
+          signInWithPopup(auth, provider, browserPopupRedirectResolver),
+          25000,
+          "auth/timeout",
+          "Google Sign-In popup timed out. Allow popups and verify Authorized domains in Firebase Console."
+        );
+      } catch (err) {
+        const code = (err && err.code) ? String(err.code) : "";
+        if (!isEmbedded && (code === "auth/popup-blocked" || code === "auth/operation-not-supported-in-this-environment")) {
+          try {
+            setAuthInfo("Popup blocked — redirecting to Google account picker…");
+            await withAuthTimeout(
+              signInWithRedirect(auth, provider),
+              10000,
+              "auth/timeout",
+              "Google redirect sign-in timed out."
+            );
+            return;
+          } catch (redirectErr) {
+            setAuthError(AuthErrorDetector.report("google_signin_redirect", redirectErr));
+          }
+        } else {
+          setAuthError(AuthErrorDetector.report("google_signin_popup", err));
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Sign in with Google";
+      }
+    });
+
+    // Firestore Sync & Data Composition
+    async function ensureUserProfile(user) {
+      const ref = doc(db, "users", user.uid);
+      const snap = await getDoc(ref);
+      const emailPrefix = (user.email && user.email.includes("@")) ? user.email.split("@")[0].trim() : "";
+      const safeName = ((user.displayName && user.displayName.trim()) || emailPrefix || (user.phoneNumber ? `Creator ${user.phoneNumber.slice(-4)}` : "VibeReel Creator")).slice(0, 50);
+      const safeEmail = (user.email && user.email.trim()) ? user.email.trim().slice(0, 320) : "";
+      const safeAvatar = (user.photoURL && user.photoURL.trim()) ? user.photoURL.trim().slice(0, 500) : "";
+
+      if (!snap.exists()) {
+        const handleBody = safeName.toLowerCase().replace(/[^a-z0-9_]/g, "").slice(0, 22) || "creator";
+        const payload = {
+          userId: user.uid,
+          displayName: safeName,
+          handle: `@${handleBody}`,
+          bio: "Sharing short reels on VibeReel",
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        };
+        if (safeEmail) payload.email = safeEmail;
+        if (safeAvatar) payload.avatarUrl = safeAvatar;
+        await setDoc(ref, payload);
+      } else {
+        const data = snap.data() || {};
+        const updates = {};
+        if ((!data.displayName || data.displayName === "VibeReel Creator") && safeName !== "VibeReel Creator") {
+          updates.displayName = safeName;
+        }
+        if (!data.email && safeEmail) {
+          updates.email = safeEmail;
+        }
+        if (!data.avatarUrl && safeAvatar) {
+          updates.avatarUrl = safeAvatar;
+        }
+        if (Object.keys(updates).length > 0) {
+          updates.updatedAt = serverTimestamp();
+          await updateDoc(ref, updates);
+        }
+      }
+    }
+
+    async function rebuildFeedAndRender() {
+      const resolvedOwn = await Promise.all(state.userReels.map(async (r) => {
+        let playableUrl = r.videoUri;
+        if (playableUrl && playableUrl.startsWith("idb://")) {
+          const key = playableUrl.slice(6);
+          if (!state.resolvedBlobUrls.has(key)) {
+            state.resolvedBlobUrls.set(key, await VideoBlobStore.loadUrl(key));
+          }
+          playableUrl = state.resolvedBlobUrls.get(key) || "";
+        }
+        const interaction = state.interactions[r.id];
+        const reelComments = state.comments
+          .filter((c) => c.reelId === r.id)
+          .map((c) => ({ id: c.id, authorName: c.authorName, authorHandle: c.authorHandle, text: c.text, timeLabel: "Just now", isOwn: true }));
+        const prof = state.profile || { displayName: "VibeReel Creator", handle: "@creator", avatarUrl: "" };
+        return {
+          id: r.id,
+          creatorId: state.user.uid,
+          creatorName: prof.displayName,
+          creatorHandle: prof.handle,
+          avatarUrl: prof.avatarUrl || "",
+          avatarGradient: "linear-gradient(135deg, #FF2D55, #00F2EA)",
+          caption: r.caption,
+          hashtags: r.hashtags || "",
+          videoUri: playableUrl,
+          soundTitle: r.soundTitle,
+          category: r.category,
+          likesCount: Number(r.likesCount || 0),
+          commentsCount: Math.max(Number(r.commentsCount || 0), reelComments.length),
+          sharesCount: 0,
+          liked: !!(interaction && interaction.liked),
+          saved: !!(interaction && interaction.saved),
+          following: false,
+          isOwnReel: true,
+          comments: reelComments,
+          backdrop: "linear-gradient(180deg, #28102A, #0A0A0F)"
+        };
+      }));
+
+      const curated = CURATED_REELS.map((seed) => {
+        const interaction = state.interactions[seed.id];
+        const liked = !!(interaction && interaction.liked);
+        const saved = !!(interaction && interaction.saved);
+        const following = state.followingIds.has(seed.creatorId);
+        const userComments = state.comments
+          .filter((c) => c.reelId === seed.id)
+          .map((c) => ({ id: c.id, authorName: c.authorName, authorHandle: c.authorHandle, text: c.text, timeLabel: "Just now", isOwn: true }));
+        return {
+          ...seed,
+          likesCount: seed.baseLikes + (liked ? 1 : 0),
+          commentsCount: seed.baseComments + userComments.length,
+          liked,
+          saved,
+          following,
+          isOwnReel: false,
+          comments: [...userComments, ...seed.seededComments]
+        };
+      });
+
+      state.allReels = [...resolvedOwn, ...curated];
+      renderFeed();
+      renderDiscover();
+      renderProfile();
+      if (state.activeCommentReelId) renderCommentsModal();
+    }
+
+    function attachFirestoreListeners(uid) {
+      detachFirestoreListeners();
+      state.unsubs.push(
+        onSnapshot(doc(db, "users", uid), (snap) => {
+          if (snap.exists()) {
+            state.profile = { id: snap.id, ...snap.data() };
+            rebuildFeedAndRender();
+          }
+        }, (err) => console.error("Profile listener error", err)),
+
+        onSnapshot(query(collection(db, "users", uid, "reels"), orderBy("createdAt", "desc")), (snap) => {
+          state.userReels = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          rebuildFeedAndRender();
+        }, (err) => console.error("Reels listener error", err)),
+
+        onSnapshot(collection(db, "users", uid, "interactions"), (snap) => {
+          const map = {};
+          snap.docs.forEach((d) => { const data = d.data(); map[data.reelId || d.id] = data; });
+          state.interactions = map;
+          rebuildFeedAndRender();
+        }, (err) => console.error("Interactions listener error", err)),
+
+        onSnapshot(query(collection(db, "users", uid, "comments"), orderBy("createdAt", "desc")), (snap) => {
+          state.comments = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          rebuildFeedAndRender();
+        }, (err) => console.error("Comments listener error", err)),
+
+        onSnapshot(collection(db, "users", uid, "following"), (snap) => {
+          state.followingIds = new Set(snap.docs.map((d) => d.data().creatorId || d.id));
+          rebuildFeedAndRender();
+        }, (err) => console.error("Following listener error", err))
+      );
+    }
+
+    function detachFirestoreListeners() {
+      state.unsubs.forEach((u) => { try { u(); } catch {} });
+      state.unsubs = [];
+    }
+
+    let hadAuthenticatedUser = false;
+    if (auth) {
+      onAuthStateChanged(auth, async (user) => {
+        state.user = user;
+        if (!user) {
+          detachFirestoreListeners();
+          stopCameraStream();
+          clearInterval(resendInterval);
+          confirmationResult = null;
+          activePhoneE164 = "";
+          resetRecaptcha();
+          state.profile = null;
+          state.userReels = [];
+          state.interactions = {};
+          state.comments = [];
+          state.followingIds = new Set();
+          state.allReels = [];
+          state.activeCommentReelId = null;
+          state.currentVisibleReelId = null;
+          el("feed-pager").innerHTML = "";
+          el("comments-modal").classList.add("hidden");
+          el("edit-profile-modal").classList.add("hidden");
+          el("phone-step-2").classList.add("hidden");
+          el("phone-step-1").classList.remove("hidden");
+          el("otp-input").value = "";
+          if (hadAuthenticatedUser) {
+            setAuthError("");
+            setAuthInfo("");
+          }
+          hadAuthenticatedUser = false;
+          el("main-shell").classList.add("hidden");
+          el("auth-screen").classList.remove("hidden");
+          return;
+        }
+        hadAuthenticatedUser = true;
+        el("auth-screen").classList.add("hidden");
+        el("main-shell").classList.remove("hidden");
+        try {
+          await ensureUserProfile(user);
+        } catch (err) {
+          showToast("Could not sync profile: " + (err.message || err));
+        }
+        attachFirestoreListeners(user.uid);
+        switchNavTab("feed");
+      });
+    }
+
+    // Actions backed by Firestore
+    async function toggleLike(reel, forceLike = false) {
+      if (!state.user) return;
+      if (forceLike && reel.liked) return;
+      const newLiked = forceLike ? true : !reel.liked;
+      const uid = state.user.uid;
+      const ref = doc(db, "users", uid, "interactions", reel.id);
+      try {
+        const snap = await getDoc(ref);
+        if (snap.exists()) {
+          await updateDoc(ref, { liked: newLiked, saved: reel.saved, updatedAt: serverTimestamp() });
+        } else {
+          await setDoc(ref, {
+            userId: uid,
+            reelId: reel.id,
+            liked: newLiked,
+            saved: reel.saved,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp()
+          });
+        }
+        if (reel.isOwnReel) {
+          const nextLikes = newLiked ? reel.likesCount + 1 : Math.max(0, reel.likesCount - 1);
+          await updateDoc(doc(db, "users", uid, "reels", reel.id), {
+            likesCount: nextLikes,
+            updatedAt: serverTimestamp()
+          });
+        }
+      } catch (err) {
+        showToast("Could not update like");
+      }
+    }
+
+    async function toggleSave(reel) {
+      if (!state.user) return;
+      const newSaved = !reel.saved;
+      const uid = state.user.uid;
+      const ref = doc(db, "users", uid, "interactions", reel.id);
+      try {
+        const snap = await getDoc(ref);
+        if (snap.exists()) {
+          await updateDoc(ref, { liked: reel.liked, saved: newSaved, updatedAt: serverTimestamp() });
+        } else {
+          await setDoc(ref, {
+            userId: uid,
+            reelId: reel.id,
+            liked: reel.liked,
+            saved: newSaved,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp()
+          });
+        }
+        showToast(newSaved ? "Saved to bookmarks" : "Removed from bookmarks");
+      } catch {
+        showToast("Could not update bookmark");
+      }
+    }
+
+    async function toggleFollow(reel) {
+      if (!state.user || reel.isOwnReel) return;
+      const uid = state.user.uid;
+      const ref = doc(db, "users", uid, "following", reel.creatorId);
+      try {
+        if (reel.following) {
+          await deleteDoc(ref);
+          showToast(`Unfollowed ${reel.creatorHandle}`);
+        } else {
+          await setDoc(ref, {
+            userId: uid,
+            creatorId: reel.creatorId,
+            creatorHandle: reel.creatorHandle.slice(0, 30),
+            creatorName: reel.creatorName.slice(0, 50),
+            createdAt: serverTimestamp()
+          });
+          showToast(`Following ${reel.creatorHandle}`);
+        }
+      } catch {
+        showToast("Could not update follow status");
+      }
+    }
+
+    async function submitComment(reel, text) {
+      if (!state.user) return;
+      const uid = state.user.uid;
+      const trimmed = text.trim();
+      if (!trimmed || trimmed.length > 280) return;
+      const prof = state.profile || { displayName: "Creator", handle: "@creator" };
+      const commentId = "cmt_" + crypto.randomUUID().replace(/-/g, "").slice(0, 16);
+      try {
+        await setDoc(doc(db, "users", uid, "comments", commentId), {
+          userId: uid,
+          reelId: reel.id,
+          authorName: (prof.displayName || "Creator").slice(0, 50),
+          authorHandle: (prof.handle || "@creator").slice(0, 30),
+          text: trimmed,
+          createdAt: serverTimestamp()
+        });
+        if (reel.isOwnReel) {
+          await updateDoc(doc(db, "users", uid, "reels", reel.id), {
+            commentsCount: reel.commentsCount + 1,
+            updatedAt: serverTimestamp()
+          });
+        }
+      } catch {
+        showToast("Could not post comment");
+      }
+    }
+
+    async function removeComment(reel, commentId) {
+      if (!state.user) return;
+      const uid = state.user.uid;
+      try {
+        await deleteDoc(doc(db, "users", uid, "comments", commentId));
+        if (reel.isOwnReel) {
+          await updateDoc(doc(db, "users", uid, "reels", reel.id), {
+            commentsCount: Math.max(0, reel.commentsCount - 1),
+            updatedAt: serverTimestamp()
+          });
+        }
+      } catch {
+        showToast("Could not delete comment");
+      }
+    }
+
+    async function deleteOwnReel(reelId) {
+      if (!state.user) return;
+      if (!confirm("Delete this reel from your VibeReel profile?")) return;
+      try {
+        await deleteDoc(doc(db, "users", state.user.uid, "reels", reelId));
+        showToast("Reel deleted");
+      } catch {
+        showToast("Could not delete reel");
+      }
+    }
+
+    // Feed Rendering & Playback Observer
+    let videoObserver = null;
+
+    function syncActiveVideoPlayback() {
+      const videos = document.querySelectorAll("#feed-pager video.reel-video");
+      videos.forEach((v) => {
+        v.muted = state.isMuted;
+      });
+    }
+
+    function resumeVisibleFeedVideo() {
+      const pager = el("feed-pager");
+      if (!pager || state.activeNavTab !== "feed" || state.activeCommentReelId) return;
+      const slides = [...pager.querySelectorAll(".reel-slide")];
+      if (slides.length === 0) return;
+      let targetSlide = state.currentVisibleReelId
+        ? slides.find((s) => s.dataset.reelId === state.currentVisibleReelId)
+        : null;
+      if (!targetSlide) {
+        const idx = pager.clientHeight > 0 ? Math.round(pager.scrollTop / pager.clientHeight) : 0;
+        targetSlide = slides[Math.max(0, Math.min(idx, slides.length - 1))];
+      }
+      if (!targetSlide) return;
+      const vid = targetSlide.querySelector("video.reel-video");
+      const disc = targetSlide.querySelector(".vinyl-disc");
+      const pauseBadge = targetSlide.querySelector(".reel-pause-badge");
+      if (vid) {
+        vid.muted = state.isMuted;
+        vid.play().catch(() => {});
+        if (pauseBadge) pauseBadge.classList.add("hidden");
+        if (disc) disc.classList.remove("paused");
+      }
+    }
+
+    function updateSlideDomInPlace(slide, reel) {
+      slide._reel = reel;
+      const followBtn = slide.querySelector('[data-act="follow"]');
+      if (followBtn) {
+        followBtn.classList.toggle("following", reel.following);
+        followBtn.innerHTML = reel.following
+          ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>`
+          : `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>`;
+      }
+      const likeBtn = slide.querySelector('[data-act="like"]');
+      if (likeBtn) {
+        likeBtn.classList.toggle("liked", reel.liked);
+        const span = likeBtn.querySelector("span");
+        if (span) span.textContent = formatCompact(reel.likesCount);
+      }
+      const cmtBtn = slide.querySelector('[data-act="comment"]');
+      if (cmtBtn) {
+        const span = cmtBtn.querySelector("span");
+        if (span) span.textContent = formatCompact(reel.commentsCount);
+      }
+      const saveBtn = slide.querySelector('[data-act="save"]');
+      if (saveBtn) {
+        saveBtn.classList.toggle("saved", reel.saved);
+        const span = saveBtn.querySelector("span");
+        if (span) span.textContent = reel.saved ? "Saved" : "Save";
+      }
+      const handleEl = slide.querySelector(".reel-handle");
+      if (handleEl) handleEl.textContent = reel.creatorHandle;
+      if (reel.isOwnReel) {
+        const ring = slide.querySelector(".creator-avatar-ring");
+        if (ring) {
+          ring.innerHTML = reel.avatarUrl
+            ? `<img src="${escapeHtml(reel.avatarUrl)}" alt="" style="width:100%;height:100%;object-fit:cover;"/>`
+            : escapeHtml(reel.creatorName.slice(0, 1).toUpperCase());
+        }
+      }
+    }
+
+    function renderFeed(scrollToReelId = null) {
+      const pager = el("feed-pager");
+      const visible = state.feedTab === "following"
+        ? state.allReels.filter((r) => state.followingIds.has(r.creatorId) || r.isOwnReel)
+        : state.allReels;
+
+      const existingSlides = [...pager.querySelectorAll(".reel-slide")];
+      const existingIds = existingSlides.map((s) => s.dataset.reelId);
+      const nextIds = visible.map((r) => r.id);
+      const sameSequence = visible.length > 0 &&
+        existingIds.length === nextIds.length &&
+        existingIds.every((id, i) => id === nextIds[i]);
+
+      if (sameSequence) {
+        existingSlides.forEach((slide, i) => updateSlideDomInPlace(slide, visible[i]));
+        if (scrollToReelId) {
+          const target = pager.querySelector(`[data-reel-id="${CSS.escape(scrollToReelId)}"]`);
+          if (target) {
+            state.currentVisibleReelId = scrollToReelId;
+            target.scrollIntoView({ behavior: "instant" });
+          }
+        }
+        resumeVisibleFeedVideo();
+        return;
+      }
+
+      const preservedReelId = scrollToReelId || state.currentVisibleReelId;
+      if (videoObserver) videoObserver.disconnect();
+
+      if (visible.length === 0) {
+        state.currentVisibleReelId = null;
+        pager.innerHTML = `
+          <div class="empty-state" style="height:100%;justify-content:center;">
+            <div style="width:72px;height:72px;border-radius:50%;background:var(--surface-dark);display:flex;align-items:center;justify-content:center;color:var(--neon-cyan);">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg>
+            </div>
+            <h3 style="margin:6px 0 0;color:var(--text-primary);font-family:var(--font-display);">Follow creators to fill this feed</h3>
+            <p style="margin:0;font-size:14px;max-width:280px;">Tap the + badge on any creator in For You to see their reels here.</p>
+            <button id="empty-explore-btn" class="btn-primary" style="width:auto;padding:0 22px;margin-top:8px;" type="button">Explore For You</button>
+          </div>`;
+        const exploreBtn = el("empty-explore-btn");
+        if (exploreBtn) {
+          exploreBtn.addEventListener("click", () => {
+            state.feedTab = "for_you";
+            document.querySelectorAll(".feed-tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.feed === "for_you"));
+            renderFeed();
+          });
+        }
+        return;
+      }
+
+      pager.innerHTML = visible.map((reel) => `
+        <article class="reel-slide" data-reel-id="${escapeHtml(reel.id)}" style="background:${reel.backdrop};">
+          ${reel.videoUri
+            ? `<video class="reel-video" src="${escapeHtml(reel.videoUri)}" loop playsinline preload="metadata" ${state.isMuted ? "muted" : ""}></video>`
+            : `<div class="empty-state" style="height:100%;justify-content:center;"><p>Video unavailable locally</p></div>`}
+          <div class="reel-bottom-scrim"></div>
+          <div class="reel-pause-badge hidden">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="rgba(255,255,255,0.92)"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+          </div>
+          <div class="reel-action-rail">
+            <div class="avatar-follow-wrap">
+              <div class="creator-avatar-ring" style="background:${reel.avatarGradient};">
+                ${reel.avatarUrl ? `<img src="${escapeHtml(reel.avatarUrl)}" alt="" style="width:100%;height:100%;object-fit:cover;"/>` : escapeHtml(reel.creatorName.slice(0, 1).toUpperCase())}
+              </div>
+              ${reel.isOwnReel ? "" : `
+                <button class="follow-badge-btn ${reel.following ? "following" : ""}" data-act="follow" aria-label="Follow creator" type="button">
+                  ${reel.following
+                    ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>`
+                    : `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>`}
+                </button>`}
+            </div>
+            <button class="rail-action-btn ${reel.liked ? "liked" : ""}" data-act="like" type="button" aria-label="Like reel">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              <span>${formatCompact(reel.likesCount)}</span>
+            </button>
+            <button class="rail-action-btn" data-act="comment" type="button" aria-label="Open comments">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M21.99 4c0-1.1-.89-2-1.99-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14l4 4-.01-18z"/></svg>
+              <span>${formatCompact(reel.commentsCount)}</span>
+            </button>
+            <button class="rail-action-btn ${reel.saved ? "saved" : ""}" data-act="save" type="button" aria-label="Bookmark reel">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>
+              <span>${reel.saved ? "Saved" : "Save"}</span>
+            </button>
+            <button class="rail-action-btn" data-act="share" type="button" aria-label="Share reel">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg>
+              <span>${reel.sharesCount > 0 ? formatCompact(reel.sharesCount) : "Share"}</span>
+            </button>
+            ${reel.isOwnReel ? `
+              <button class="rail-action-btn" data-act="delete" type="button" aria-label="Delete reel" style="color:#FF8FA3;">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+                <span>Delete</span>
+              </button>` : ""}
+            <div class="vinyl-disc"><div class="vinyl-core"></div></div>
+          </div>
+          <div class="reel-metadata">
+            <div class="reel-handle-row">
+              <span class="reel-handle">${escapeHtml(reel.creatorHandle)}</span>
+              ${reel.isOwnReel ? `<span class="you-pill">You</span>` : ""}
+            </div>
+            <p class="reel-caption">${escapeHtml(reel.caption)}</p>
+            ${reel.hashtags ? `<div class="reel-hashtags">${escapeHtml(reel.hashtags)}</div>` : ""}
+            <div class="reel-sound-pill">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="#FF2D55" style="flex-shrink:0;"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+              <span>${escapeHtml(reel.soundTitle)}</span>
+            </div>
+          </div>
+          <div class="reel-progress-track"><div class="reel-progress-fill"></div></div>
+        </article>
+      `).join("");
+
+      videoObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          const slide = entry.target;
+          const vid = slide.querySelector("video.reel-video");
+          const disc = slide.querySelector(".vinyl-disc");
+          const pauseBadge = slide.querySelector(".reel-pause-badge");
+          if (entry.isIntersecting) {
+            state.currentVisibleReelId = slide.dataset.reelId;
+          }
+          if (!vid) return;
+          if (entry.isIntersecting && state.activeNavTab === "feed" && !state.activeCommentReelId) {
+            vid.muted = state.isMuted;
+            vid.play().catch(() => {});
+            pauseBadge.classList.add("hidden");
+            if (disc) disc.classList.remove("paused");
+          } else {
+            vid.pause();
+            if (!entry.isIntersecting) vid.currentTime = 0;
+            if (disc) disc.classList.add("paused");
+          }
+        });
+      }, { root: pager, threshold: 0.65 });
+
+      pager.querySelectorAll(".reel-slide").forEach((slide, idx) => {
+        const reel = visible[idx];
+        slide._reel = reel;
+        const vid = slide.querySelector("video.reel-video");
+        const progressFill = slide.querySelector(".reel-progress-fill");
+        const pauseBadge = slide.querySelector(".reel-pause-badge");
+        const disc = slide.querySelector(".vinyl-disc");
+
+        if (vid) {
+          videoObserver.observe(slide);
+          vid.addEventListener("timeupdate", () => {
+            if (vid.duration > 0) {
+              progressFill.style.width = ((vid.currentTime / vid.duration) * 100).toFixed(1) + "%";
+            }
+          });
+        }
+
+        // Single-tap play/pause & Double-tap heart burst
+        let lastTap = 0;
+        let singleTapTimer = null;
+        slide.addEventListener("click", (e) => {
+          if (e.target.closest("button") || e.target.closest(".reel-caption")) return;
+          const currentReel = slide._reel;
+          const now = Date.now();
+          if (now - lastTap < 280) {
+            clearTimeout(singleTapTimer);
+            lastTap = 0;
+            const rect = slide.getBoundingClientRect();
+            const heart = document.createElement("div");
+            heart.className = "heart-burst";
+            heart.style.left = (e.clientX - rect.left) + "px";
+            heart.style.top = (e.clientY - rect.top) + "px";
+            heart.innerHTML = `<svg width="88" height="88" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+            slide.appendChild(heart);
+            setTimeout(() => heart.remove(), 660);
+            toggleLike(currentReel, true);
+          } else {
+            lastTap = now;
+            singleTapTimer = setTimeout(() => {
+              if (!vid) return;
+              if (vid.paused) {
+                vid.play().catch(() => {});
+                pauseBadge.classList.add("hidden");
+                if (disc) disc.classList.remove("paused");
+              } else {
+                vid.pause();
+                pauseBadge.classList.remove("hidden");
+                if (disc) disc.classList.add("paused");
+              }
+            }, 240);
+          }
+        });
+
+        slide.querySelector(".reel-caption")?.addEventListener("click", (e) => {
+          e.stopPropagation();
+          e.currentTarget.classList.toggle("expanded");
+        });
+
+        slide.querySelectorAll("[data-act]").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const currentReel = slide._reel;
+            const act = btn.dataset.act;
+            if (act === "like") toggleLike(currentReel, false);
+            else if (act === "save") toggleSave(currentReel);
+            else if (act === "follow") toggleFollow(currentReel);
+            else if (act === "comment") openCommentsModal(currentReel.id);
+            else if (act === "delete") deleteOwnReel(currentReel.id);
+            else if (act === "share") {
+              const shareText = `Watch ${currentReel.creatorHandle}'s reel on VibeReel: "${currentReel.caption}" ${currentReel.hashtags}`;
+              if (navigator.share) {
+                navigator.share({ title: "VibeReel", text: shareText }).catch(() => {});
+              } else if (navigator.clipboard) {
+                navigator.clipboard.writeText(shareText)
+                  .then(() => showToast("Reel link copied to clipboard!"))
+                  .catch(() => showToast("Copy not available in this browser"));
+              }
+            }
+          });
+        });
+      });
+
+      if (preservedReelId) {
+        const target = pager.querySelector(`[data-reel-id="${CSS.escape(preservedReelId)}"]`);
+        if (target) {
+          state.currentVisibleReelId = preservedReelId;
+          target.scrollIntoView({ behavior: "instant" });
+        }
+      } else if (visible[0]) {
+        state.currentVisibleReelId = visible[0].id;
+      }
+    }
+
+    // Feed Header Controls
+    el("mute-toggle-btn").addEventListener("click", () => {
+      state.isMuted = !state.isMuted;
+      el("mute-icon").innerHTML = state.isMuted
+        ? `<path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>`
+        : `<path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>`;
+      syncActiveVideoPlayback();
+    });
+
+    document.querySelectorAll(".feed-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.feedTab = btn.dataset.feed;
+        state.currentVisibleReelId = null;
+        document.querySelectorAll(".feed-tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        renderFeed();
+      });
+    });
+
+    el("feed-search-btn").addEventListener("click", () => switchNavTab("discover"));
+
+    // Comments Sheet
+    function openCommentsModal(reelId) {
+      state.activeCommentReelId = reelId;
+      el("comments-modal").classList.remove("hidden");
+      document.querySelectorAll("#feed-pager video.reel-video").forEach((v) => v.pause());
+      renderCommentsModal();
+    }
+
+    function closeCommentsModal() {
+      state.activeCommentReelId = null;
+      el("comments-modal").classList.add("hidden");
+      resumeVisibleFeedVideo();
+    }
+
+    function renderCommentsModal() {
+      const reel = state.allReels.find((r) => r.id === state.activeCommentReelId);
+      if (!reel) return;
+      el("comments-sheet-title").textContent = `${formatCompact(reel.commentsCount)} comments`;
+      const list = el("comments-list");
+      if (reel.comments.length === 0) {
+        list.innerHTML = `<div class="empty-state"><p>No comments yet. Be the first to hype this reel!</p></div>`;
+      } else {
+        list.innerHTML = reel.comments.map((c) => `
+          <div class="comment-item">
+            <div class="comment-avatar">${escapeHtml(c.authorName.slice(0, 1).toUpperCase())}</div>
+            <div style="flex:1;">
+              <div style="display:flex;gap:8px;align-items:center;margin-bottom:2px;">
+                <span style="font-size:12px;font-weight:600;color:var(--text-secondary);">${escapeHtml(c.authorHandle)}</span>
+                <span style="font-size:11px;color:var(--text-muted);">${escapeHtml(c.timeLabel)}</span>
+              </div>
+              <div style="font-size:14px;line-height:1.38;">${escapeHtml(c.text)}</div>
+            </div>
+            ${c.isOwn ? `<button class="icon-btn-48" data-del-comment="${escapeHtml(c.id)}" type="button" style="width:36px;height:36px;color:var(--text-muted);" aria-label="Delete comment"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></button>` : ""}
+          </div>
+        `).join("");
+        list.querySelectorAll("[data-del-comment]").forEach((btn) => {
+          btn.addEventListener("click", () => removeComment(reel, btn.dataset.delComment));
+        });
+      }
+    }
+
+    el("close-comments-btn").addEventListener("click", closeCommentsModal);
+    el("comments-modal").addEventListener("click", (e) => {
+      if (e.target === el("comments-modal")) closeCommentsModal();
+    });
+    el("comment-input").addEventListener("input", (e) => {
+      el("send-comment-btn").disabled = !e.target.value.trim();
+    });
+    el("send-comment-btn").addEventListener("click", async () => {
+      const reel = state.allReels.find((r) => r.id === state.activeCommentReelId);
+      const input = el("comment-input");
+      if (!reel || !input.value.trim()) return;
+      const text = input.value.trim();
+      input.value = "";
+      el("send-comment-btn").disabled = true;
+      await submitComment(reel, text);
+    });
+
+    // Discover Page
+    function renderDiscover() {
+      el("discover-categories").innerHTML = CATEGORIES.map((cat) =>
+        `<button class="chip ${cat === state.discoverCategory ? "active" : ""}" data-cat="${escapeHtml(cat)}" type="button">${escapeHtml(cat)}</button>`
+      ).join("");
+      el("discover-categories").querySelectorAll(".chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.discoverCategory = btn.dataset.cat;
+          renderDiscover();
+        });
+      });
+
+      el("discover-hashtags").innerHTML = TRENDING_TAGS.map((tag) =>
+        `<button class="hashtag-chip" data-tag="${escapeHtml(tag)}" type="button">${escapeHtml(tag)}</button>`
+      ).join("");
+      el("discover-hashtags").querySelectorAll(".hashtag-chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const next = state.discoverQuery.toLowerCase() === btn.dataset.tag.toLowerCase() ? "" : btn.dataset.tag;
+          state.discoverQuery = next;
+          el("discover-search-input").value = next;
+          renderDiscover();
+        });
+      });
+
+      const q = state.discoverQuery.trim().toLowerCase();
+      const filtered = state.allReels.filter((r) => {
+        const matchCat = state.discoverCategory === "For You" || r.category === state.discoverCategory;
+        const matchQ = !q || r.caption.toLowerCase().includes(q) || r.hashtags.toLowerCase().includes(q) ||
+          r.creatorHandle.toLowerCase().includes(q) || r.creatorName.toLowerCase().includes(q) || r.soundTitle.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      const grid = el("discover-grid");
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><p>No matching reels found</p></div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((r) => `
+        <div class="poster-card" data-open-reel="${escapeHtml(r.id)}" style="background:${r.backdrop};">
+          <div class="poster-card-scrim"></div>
+          <span class="poster-card-cat">${escapeHtml(r.category)}</span>
+          <div class="poster-card-play">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#F8F9FA"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+          </div>
+          <div class="poster-card-body">
+            <div class="poster-card-caption">${escapeHtml(r.caption)}</div>
+            <div class="poster-card-footer">
+              <span>${escapeHtml(r.creatorHandle)}</span>
+              <span style="color:var(--neon-crimson);font-weight:700;">${formatCompact(r.likesCount)}</span>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      grid.querySelectorAll("[data-open-reel]").forEach((card) => {
+        card.addEventListener("click", () => {
+          state.feedTab = "for_you";
+          document.querySelectorAll(".feed-tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.feed === "for_you"));
+          switchNavTab("feed", card.dataset.openReel);
+        });
+      });
+    }
+
+    el("discover-search-input").addEventListener("input", (e) => {
+      state.discoverQuery = e.target.value;
+      renderDiscover();
+    });
+
+    // Create Page (File Picker + MediaRecorder Camera Capture)
+    function renderCreateCategories() {
+      el("create-categories").innerHTML = CATEGORIES.map((cat) =>
+        `<button class="chip cyan ${cat === state.createCategory ? "active" : ""}" data-ccat="${escapeHtml(cat)}" type="button">${escapeHtml(cat)}</button>`
+      ).join("");
+      el("create-categories").querySelectorAll(".chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.createCategory = btn.dataset.ccat;
+          renderCreateCategories();
+        });
+      });
+    }
+    renderCreateCategories();
+
+    function updatePublishAvailability() {
+      el("publish-reel-btn").disabled = !(state.pendingClipBlob && el("create-caption-input").value.trim().length > 0);
+    }
+
+    function setCreatePreview(blob) {
+      if (state.pendingClipUrl) URL.revokeObjectURL(state.pendingClipUrl);
+      state.pendingClipBlob = blob;
+      state.pendingClipUrl = URL.createObjectURL(blob);
+      el("create-preview-video").src = state.pendingClipUrl;
+      el("create-source-box").classList.add("hidden");
+      el("camera-stage").classList.add("hidden");
+      el("create-preview-wrap").classList.remove("hidden");
+      updatePublishAvailability();
+    }
+
+    function clearCreatePreview() {
+      if (state.pendingClipUrl) URL.revokeObjectURL(state.pendingClipUrl);
+      state.pendingClipBlob = null;
+      state.pendingClipUrl = "";
+      el("create-preview-video").src = "";
+      el("create-preview-wrap").classList.add("hidden");
+      el("create-source-box").classList.remove("hidden");
+      updatePublishAvailability();
+    }
+
+    function stopCameraStream() {
+      clearInterval(state.recTimerHandle);
+      el("rec-timer-pill").classList.add("hidden");
+      el("record-toggle-btn").classList.remove("recording");
+      if (state.mediaRecorder && state.mediaRecorder.state !== "inactive") {
+        state.mediaRecorder.stop();
+      }
+      if (state.cameraStream) {
+        state.cameraStream.getTracks().forEach((t) => t.stop());
+        state.cameraStream = null;
+      }
+    }
+
+    async function startCamera() {
+      el("create-error-banner").classList.add("hidden");
+      try {
+        stopCameraStream();
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: state.cameraFacing },
+          audio: true
+        });
+        state.cameraStream = stream;
+        el("camera-preview-video").srcObject = stream;
+        el("create-source-box").classList.add("hidden");
+        el("camera-stage").classList.remove("hidden");
+      } catch {
+        el("create-error-banner").textContent = "Camera or microphone permission denied/unavailable. You can still pick a video from Gallery.";
+        el("create-error-banner").classList.remove("hidden");
+      }
+    }
+
+    el("pick-video-btn").addEventListener("click", () => el("video-file-input").click());
+    el("video-file-input").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (file) setCreatePreview(file);
+      e.target.value = "";
+    });
+    el("open-camera-btn").addEventListener("click", startCamera);
+    el("close-camera-btn").addEventListener("click", () => {
+      stopCameraStream();
+      el("camera-stage").classList.add("hidden");
+      el("create-source-box").classList.remove("hidden");
+    });
+    el("flip-camera-btn").addEventListener("click", () => {
+      state.cameraFacing = state.cameraFacing === "user" ? "environment" : "user";
+      startCamera();
+    });
+
+    el("record-toggle-btn").addEventListener("click", () => {
+      if (!state.cameraStream) return;
+      if (state.mediaRecorder && state.mediaRecorder.state === "recording") {
+        state.mediaRecorder.stop();
+        clearInterval(state.recTimerHandle);
+        return;
+      }
+      state.recordedChunks = [];
+      const recorder = new MediaRecorder(state.cameraStream);
+      state.mediaRecorder = recorder;
+      recorder.ondataavailable = (ev) => {
+        if (ev.data && ev.data.size > 0) state.recordedChunks.push(ev.data);
+      };
+      recorder.onstop = () => {
+        const blob = new Blob(state.recordedChunks, { type: recorder.mimeType || "video/webm" });
+        stopCameraStream();
+        if (blob.size > 0) setCreatePreview(blob);
+      };
+      recorder.start();
+      el("record-toggle-btn").classList.add("recording");
+      let secs = 0;
+      el("rec-timer-pill").textContent = "REC 00:00";
+      el("rec-timer-pill").classList.remove("hidden");
+      state.recTimerHandle = setInterval(() => {
+        secs += 1;
+        el("rec-timer-pill").textContent = `REC ${String(Math.floor(secs / 60)).padStart(2, "0")}:${String(secs % 60).padStart(2, "0")}`;
+      }, 1000);
+    });
+
+    el("remove-clip-btn").addEventListener("click", clearCreatePreview);
+    el("create-caption-input").addEventListener("input", (e) => {
+      el("caption-count").textContent = String(e.target.value.length);
+      updatePublishAvailability();
+    });
+
+    el("publish-reel-btn").addEventListener("click", async () => {
+      if (!state.user || !state.pendingClipBlob) return;
+      const caption = el("create-caption-input").value.trim();
+      if (!caption) return;
+      const btn = el("publish-reel-btn");
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> Publishing…';
+      try {
+        const reelId = "reel_" + crypto.randomUUID().replace(/-/g, "").slice(0, 16);
+        await VideoBlobStore.save(reelId, state.pendingClipBlob);
+        const payload = {
+          userId: state.user.uid,
+          caption: caption.slice(0, 220),
+          videoUri: `idb://${reelId}`,
+          soundTitle: (el("create-sound-input").value.trim() || "Original Audio").slice(0, 80),
+          category: state.createCategory,
+          likesCount: 0,
+          commentsCount: 0,
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        };
+        const tags = el("create-hashtags-input").value.trim().slice(0, 120);
+        if (tags) payload.hashtags = tags;
+        await setDoc(doc(db, "users", state.user.uid, "reels", reelId), payload);
+        clearCreatePreview();
+        el("create-caption-input").value = "";
+        el("caption-count").textContent = "0";
+        showToast("Reel published to your feed!");
+        switchNavTab("feed", reelId);
+      } catch (err) {
+        showToast("Could not publish reel: " + (err.message || err));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Publish Reel";
+      }
+    });
+
+    // Profile Page
+    function renderProfile() {
+      const prof = state.profile || { displayName: "VibeReel Creator", handle: "@creator", email: "", bio: "", avatarUrl: "" };
+      const email = prof.email || (state.user && state.user.email) || "";
+      el("profile-top-handle").textContent = prof.handle || "@creator";
+      el("profile-display-name").textContent = prof.displayName || "VibeReel Creator";
+      const emailEl = el("profile-email");
+      emailEl.textContent = email;
+      emailEl.classList.toggle("hidden", !email);
+      el("profile-bio").textContent = prof.bio || "";
+      el("profile-avatar-inner").innerHTML = prof.avatarUrl
+        ? `<img src="${escapeHtml(prof.avatarUrl)}" alt="" style="width:100%;height:100%;object-fit:cover;"/>`
+        : escapeHtml((prof.displayName || "V").slice(0, 1).toUpperCase());
+
+      const myReels = state.allReels.filter((r) => r.isOwnReel);
+      const likedReels = state.allReels.filter((r) => r.liked);
+      const savedReels = state.allReels.filter((r) => r.saved);
+      const totalLikes = myReels.reduce((acc, r) => acc + r.likesCount, 0) + likedReels.length;
+
+      el("stat-reels").textContent = formatCompact(myReels.length);
+      el("stat-following").textContent = formatCompact(state.followingIds.size);
+      el("stat-likes").textContent = formatCompact(totalLikes);
+
+      const activeList = state.profileTab === "my" ? myReels : state.profileTab === "liked" ? likedReels : savedReels;
+      const grid = el("profile-grid");
+      if (activeList.length === 0) {
+        const msgs = {
+          my: "No reels published yet. Tap Create to post your first clip.",
+          liked: "No liked reels yet. Double-tap any video in For You.",
+          saved: "No saved reels yet. Tap the bookmark icon on any reel."
+        };
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><p>${msgs[state.profileTab]}</p></div>`;
+        return;
+      }
+
+      grid.innerHTML = activeList.map((r) => `
+        <div class="poster-card" data-p-open="${escapeHtml(r.id)}" style="background:${r.backdrop};padding:8px;">
+          <div class="poster-card-scrim"></div>
+          ${state.profileTab === "my" ? `<button class="icon-btn-48" data-p-del="${escapeHtml(r.id)}" type="button" style="position:absolute;top:4px;right:4px;width:36px;height:36px;z-index:4;color:#FF8FA3;" aria-label="Delete reel"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></button>` : ""}
+          <div class="poster-card-body">
+            <div class="poster-card-caption">${escapeHtml(r.caption)}</div>
+            <div class="poster-card-footer" style="color:var(--neon-cyan);">▶ ${formatCompact(r.likesCount)}</div>
+          </div>
+        </div>
+      `).join("");
+
+      grid.querySelectorAll("[data-p-open]").forEach((tile) => {
+        tile.addEventListener("click", (e) => {
+          if (e.target.closest("[data-p-del]")) return;
+          switchNavTab("feed", tile.dataset.pOpen);
+        });
+      });
+
+      grid.querySelectorAll("[data-p-del]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          deleteOwnReel(btn.dataset.pDel);
+        });
+      });
+    }
+
+    document.querySelectorAll(".profile-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.profileTab = btn.dataset.ptab;
+        document.querySelectorAll(".profile-tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        renderProfile();
+      });
+    });
+
+    el("edit-profile-btn").addEventListener("click", () => {
+      const prof = state.profile || { displayName: "", handle: "", bio: "" };
+      el("edit-name-input").value = prof.displayName || "";
+      el("edit-handle-input").value = prof.handle || "@creator";
+      el("edit-bio-input").value = prof.bio || "";
+      el("edit-profile-modal").classList.remove("hidden");
+    });
+
+    el("cancel-edit-profile-btn").addEventListener("click", () => {
+      el("edit-profile-modal").classList.add("hidden");
+    });
+
+    el("edit-profile-modal").addEventListener("click", (e) => {
+      if (e.target === el("edit-profile-modal")) {
+        el("edit-profile-modal").classList.add("hidden");
+      }
+    });
+
+    el("save-edit-profile-btn").addEventListener("click", async () => {
+      if (!state.user) return;
+      const name = el("edit-name-input").value.trim();
+      let handle = el("edit-handle-input").value.trim();
+      if (handle && !handle.startsWith("@")) handle = "@" + handle;
+      const bio = el("edit-bio-input").value.trim();
+      if (!name || handle.length < 2) {
+        showToast("Display name and @handle are required");
+        return;
+      }
+      try {
+        await updateDoc(doc(db, "users", state.user.uid), {
+          displayName: name.slice(0, 50),
+          handle: handle.slice(0, 30),
+          bio: bio.slice(0, 160),
+          updatedAt: serverTimestamp()
+        });
+        el("edit-profile-modal").classList.add("hidden");
+        showToast("Profile updated");
+      } catch {
+        showToast("Could not update profile");
+      }
+    });
+
+    el("signout-btn").addEventListener("click", async () => {
+      stopCameraStream();
+      detachFirestoreListeners();
+      try {
+        if (auth) await signOut(auth);
+      } catch (err) {
+        console.error("[VibeReel AuthErrorDetector] signOut error:", err);
+        showToast("Could not sign out cleanly. Please try again.");
+      }
+    });
+
+    // Navigation Switching
+    function switchNavTab(tab, focusReelId = null) {
+      if (tab !== "create") {
+        stopCameraStream();
+        const previewVid = el("create-preview-video");
+        if (previewVid && !previewVid.paused) previewVid.pause();
+      }
+      state.activeNavTab = tab;
+      ["feed", "discover", "create", "profile"].forEach((t) => {
+        el(`tab-${t}`).classList.toggle("hidden", t !== tab);
+      });
+      document.querySelectorAll(".nav-item").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === tab);
+      });
+      if (tab === "feed") {
+        renderFeed(focusReelId);
+      } else {
+        document.querySelectorAll("#feed-pager video.reel-video").forEach((v) => v.pause());
+      }
+    }
+
+    document.querySelectorAll(".nav-item").forEach((btn) => {
+      btn.addEventListener("click", () => switchNavTab(btn.dataset.tab));
+    });
+  </script>
+</body>
+</html>

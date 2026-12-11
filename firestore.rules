@@ -1,0 +1,180 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: deny all reads and writes by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 50 &&
+             data.handle is string && data.handle.size() >= 2 && data.handle.size() <= 30 &&
+             (!('email' in data) || (data.email is string && data.email.size() <= 320)) &&
+             (!('bio' in data) || (data.bio is string && data.bio.size() <= 160)) &&
+             (!('avatarUrl' in data) || (data.avatarUrl is string && data.avatarUrl.size() <= 500)) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidUserReel(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.caption is string && data.caption.size() >= 1 && data.caption.size() <= 220 &&
+             (!('hashtags' in data) || (data.hashtags is string && data.hashtags.size() <= 120)) &&
+             data.videoUri is string && data.videoUri.size() >= 1 && data.videoUri.size() <= 500 &&
+             data.soundTitle is string && data.soundTitle.size() >= 1 && data.soundTitle.size() <= 80 &&
+             data.category is string && data.category in ['For You', 'Dance', 'Music', 'Travel', 'Tech', 'Art', 'Comedy'] &&
+             data.likesCount is int && data.likesCount >= 0 &&
+             data.commentsCount is int && data.commentsCount >= 0 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidReelInteraction(data, userId, reelId) {
+      return data.userId is string && data.userId == userId &&
+             data.reelId is string && data.reelId == reelId &&
+             data.liked is bool &&
+             data.saved is bool &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidReelComment(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.reelId is string && isValidId(data.reelId) &&
+             data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 50 &&
+             data.authorHandle is string && data.authorHandle.size() >= 2 && data.authorHandle.size() <= 30 &&
+             data.text is string && data.text.size() >= 1 && data.text.size() <= 280 &&
+             data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    function isValidFollowRecord(data, userId, creatorId) {
+      return data.userId is string && data.userId == userId &&
+             data.creatorId is string && data.creatorId == creatorId &&
+             data.creatorHandle is string && data.creatorHandle.size() >= 2 && data.creatorHandle.size() <= 30 &&
+             data.creatorName is string && data.creatorName.size() >= 1 && data.creatorName.size() <= 50 &&
+             data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if isOwner(userId);
+
+      allow create: if isSignedIn() &&
+                       isValidId(userId) &&
+                       isOwner(userId) &&
+                       incoming().keys().hasAll(['userId', 'displayName', 'handle', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'displayName', 'handle', 'email', 'bio', 'avatarUrl', 'createdAt', 'updatedAt']) &&
+                       isValidUserProfile(incoming(), userId);
+
+      allow update: if isSignedIn() &&
+                       isValidId(userId) &&
+                       isOwner(userId) &&
+                       isValidUserProfile(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'handle', 'email', 'bio', 'avatarUrl', 'updatedAt']);
+
+      allow delete: if isValidId(userId) && isOwner(userId);
+
+      match /reels/{reelId} {
+        allow get: if isValidId(reelId) && isOwner(userId);
+        allow list: if isOwner(userId);
+
+        allow create: if isSignedIn() &&
+                         isValidId(reelId) &&
+                         isOwner(userId) &&
+                         incoming().keys().hasAll(['userId', 'caption', 'videoUri', 'soundTitle', 'category', 'likesCount', 'commentsCount', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'caption', 'hashtags', 'videoUri', 'soundTitle', 'category', 'likesCount', 'commentsCount', 'createdAt', 'updatedAt']) &&
+                         isValidUserReel(incoming(), userId);
+
+        allow update: if isSignedIn() &&
+                         isValidId(reelId) &&
+                         isOwner(userId) &&
+                         isValidUserReel(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['caption', 'hashtags', 'soundTitle', 'category', 'likesCount', 'commentsCount', 'updatedAt']);
+
+        allow delete: if isValidId(reelId) && isOwner(userId);
+      }
+
+      match /interactions/{reelId} {
+        allow get: if isValidId(reelId) && isOwner(userId);
+        allow list: if isOwner(userId);
+
+        allow create: if isSignedIn() &&
+                         isValidId(reelId) &&
+                         isOwner(userId) &&
+                         incoming().keys().hasAll(['userId', 'reelId', 'liked', 'saved', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'reelId', 'liked', 'saved', 'createdAt', 'updatedAt']) &&
+                         isValidReelInteraction(incoming(), userId, reelId);
+
+        allow update: if isSignedIn() &&
+                         isValidId(reelId) &&
+                         isOwner(userId) &&
+                         isValidReelInteraction(incoming(), userId, reelId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().reelId == existing().reelId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['liked', 'saved', 'updatedAt']);
+
+        allow delete: if isValidId(reelId) && isOwner(userId);
+      }
+
+      match /comments/{commentId} {
+        allow get: if isValidId(commentId) && isOwner(userId);
+        allow list: if isOwner(userId);
+
+        allow create: if isSignedIn() &&
+                         isValidId(commentId) &&
+                         isOwner(userId) &&
+                         incoming().keys().hasAll(['userId', 'reelId', 'authorName', 'authorHandle', 'text', 'createdAt']) &&
+                         incoming().keys().hasOnly(['userId', 'reelId', 'authorName', 'authorHandle', 'text', 'createdAt']) &&
+                         isValidReelComment(incoming(), userId);
+
+        allow update: if false;
+
+        allow delete: if isValidId(commentId) && isOwner(userId);
+      }
+
+      match /following/{creatorId} {
+        allow get: if isValidId(creatorId) && isOwner(userId);
+        allow list: if isOwner(userId);
+
+        allow create: if isSignedIn() &&
+                         isValidId(creatorId) &&
+                         isOwner(userId) &&
+                         incoming().keys().hasAll(['userId', 'creatorId', 'creatorHandle', 'creatorName', 'createdAt']) &&
+                         incoming().keys().hasOnly(['userId', 'creatorId', 'creatorHandle', 'creatorName', 'createdAt']) &&
+                         isValidFollowRecord(incoming(), userId, creatorId);
+
+        allow update: if false;
+
+        allow delete: if isValidId(creatorId) && isOwner(userId);
+      }
+    }
+  }
+}
